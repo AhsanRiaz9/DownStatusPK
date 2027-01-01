@@ -5,6 +5,9 @@
   <meta charset='UTF-8'/>
   <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
   <title><data:blog.pageTitle/></title>
+  <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23022c22'/%3E%3Cstop offset='55%25' stop-color='%23065f46'/%3E%3Cstop offset='100%25' stop-color='%23047857'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='30' fill='url(%23g)'/%3E%3Cpolyline points='18,72 37,72 49,44 63,92 77,32 90,72 110,72' fill='none' stroke='%23fff' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='99' cy='29' r='14' fill='%2334d399' fill-opacity='.28'/%3E%3Ccircle cx='99' cy='29' r='8.5' fill='%2334d399'/%3E%3C/svg%3E" rel='icon' type='image/svg+xml'/>
+  <link href='https://cdn.jsdelivr.net/gh/AhsanRiaz9/DownStatusPK@main/assets/favicon.png' rel='icon' sizes='64x64' type='image/png'/>
+  <link href='https://cdn.jsdelivr.net/gh/AhsanRiaz9/DownStatusPK@main/assets/icon-192.png' rel='apple-touch-icon' sizes='192x192'/>
   <b:if cond='data:blog.metaDescription != &quot;&quot;'>
     <meta expr:content='data:blog.metaDescription' name='description'/>
   </b:if>
@@ -25,8 +28,9 @@ a{color:inherit;text-decoration:none}
 .top b{color:#fff}
 header{background:var(--card);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:5}
 header .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
-.logo i{width:36px;height:36px;border-radius:9px;background:var(--dk);color:var(--ac);display:grid;place-items:center;font-style:normal}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo svg{width:36px;height:36px;flex:none;display:block;border-radius:9px}
+.logo span b{color:var(--br)}
 nav{display:flex;gap:4px;flex:1;overflow-x:auto;white-space:nowrap}
 nav a{padding:8px 12px;border-radius:8px;font-size:14px}
 nav a:hover{background:rgba(16,185,129,.15)}
@@ -235,7 +239,7 @@ footer a{display:inline-block;margin-inline-end:16px;margin-bottom:6px;text-deco
     var l = function (h, k) { return '<a href="' + h + '">' + t(k) + "</a>"; };
     fill("dspk-app",
       '<div class="top"><div class="wrap" id="ticker"><span>DownStatusPK</span></div></div>' +
-      '<header><div class="wrap"><a class="logo" href="' + url() + '"><i>&#10003;</i><span>DownStatusPK</span></a><nav>' +
+      '<header><div class="wrap"><a class="logo" href="' + url() + '"><svg viewBox="0 0 128 128" width="36" height="36" aria-hidden="true"><defs><linearGradient id="dspkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#022c22"/><stop offset="55%" stop-color="#065f46"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs><rect width="128" height="128" rx="30" fill="url(#dspkG)"/><polyline points="18,72 37,72 49,44 63,92 77,32 90,72 110,72" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="99" cy="29" r="14" fill="#34d399" fill-opacity=".28"/><circle cx="99" cy="29" r="8.5" fill="#34d399"/></svg><span>DownStatus<b>PK</b></span></a><nav>' +
       l(url(), "home") + l(url() + "?c=1", "services") + l(url("about-us"), "about") + l(url("contact-us"), "contact") +
       '</nav><button id="b-theme" type="button" aria-label="Dark mode">' + (theme === "dark" ? "&#9728;" : "&#9790;") + '</button>' +
       '<button id="b-lang" type="button">' + (lang === "ur" ? "EN" : "اردو") + "</button></div></header>" +
