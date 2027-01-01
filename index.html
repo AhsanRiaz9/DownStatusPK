@@ -30,15 +30,19 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
 [lang="ur"] body{font-family:'Noto Nastaliq Urdu',serif;line-height:2.15}
-#dspk-app{min-height:100vh;display:flex;flex-direction:column}
-main{flex:1 0 auto}
+#dspk-app{min-height:100vh;display:flex;flex-direction:column;overflow-x:clip}
+main{flex:1 0 auto;min-width:0}
+section{min-width:0}
 a{color:inherit;text-decoration:none}
 #blogger-hidden-shell{display:none!important}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 
 /* Top Live Bar */
 .top{background:var(--dk);color:#d1fae5;font-size:12.5px;border-bottom:1px solid rgba(52,211,153,.14)}
-.top .wrap{display:flex;align-items:center;gap:14px;padding-top:8px;padding-bottom:8px;overflow-x:auto;white-space:nowrap}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:8px;padding-bottom:8px;min-width:0}
+.tleft{display:flex;align-items:center;gap:12px;overflow-x:auto;white-space:nowrap;min-width:0;scrollbar-width:none}
+.tleft::-webkit-scrollbar{display:none}
+.tclock{flex:none;font-size:12px;font-weight:600;color:#a7f3d0;direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums;padding-inline-start:12px;border-inline-start:1px solid rgba(167,243,208,.22)}
 .top b{color:#fff}
 .top a{color:#a7f3d0;text-decoration:underline;text-underline-offset:2px}
 .top a:hover{color:#fff}
@@ -48,14 +52,16 @@ a{color:inherit;text-decoration:none}
 /* Sticky Header */
 header{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:20}
 [data-theme="dark"] header{background:rgba(17,28,46,.9)}
-header .wrap{display:flex;align-items:center;gap:12px;padding-top:11px;padding-bottom:11px;flex-wrap:wrap}
+header .wrap{display:flex;align-items:center;gap:12px;padding-top:11px;padding-bottom:11px;flex-wrap:nowrap}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.025em;flex:none}
 .logo svg{width:36px;height:36px;flex:none;display:block;border-radius:10px;box-shadow:0 3px 10px rgba(6,95,70,.25)}
 .logo span b{color:var(--br)}
-nav{display:flex;gap:2px;flex:1;overflow-x:auto;white-space:nowrap;padding-inline-start:12px}
+nav{display:flex;gap:2px;flex:1;overflow-x:auto;white-space:nowrap;padding-inline-start:12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
 nav a{padding:8px 13px;border-radius:10px;font-size:14px;font-weight:600;color:var(--tx2);transition:background .15s,color .15s}
 nav a:hover,nav a[aria-current="page"]{background:rgba(16,185,129,.12);color:var(--br)}
-.hdr-act{display:flex;align-items:center;gap:8px;flex:none}
+.hdr-act{display:flex;align-items:center;gap:8px;flex:none;margin-inline-start:auto}
+#b-menu{display:none}
 button{font:inherit;cursor:pointer;color:var(--tx);background:var(--card);border:1px solid var(--ln);border-radius:24px;padding:9px 16px;font-weight:600;font-size:14px;transition:border-color .15s,background .15s,transform .12s,box-shadow .15s}
 button:hover{border-color:var(--ac);box-shadow:0 2px 8px rgba(16,185,129,.14)}
 button:active{transform:translateY(1px)}
@@ -101,7 +107,7 @@ button.on:hover{background:#047857;border-color:#047857}
 
 /* Cards & Stats */
 .card{background:var(--card);border:1px solid var(--ln);border-radius:var(--rad);padding:20px;box-shadow:var(--sh)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:-46px;position:relative;z-index:2}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:-46px;position:relative;z-index:2}
 .stat{border-top:3px solid var(--ac);padding:18px 20px}
 .stat.s-rep{border-top-color:#0ea5e9}
 .stat.s-dn{border-top-color:var(--bad)}
@@ -114,9 +120,15 @@ h3{margin:0 0 12px;font-size:17px;font-weight:700;letter-spacing:-.01em}
 .sech small{color:var(--mu);font-size:13.5px}
 
 /* Chips & Grid */
-.chips{display:flex;gap:8px;flex-wrap:wrap;padding:2px 0 14px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chips button{padding:8px 15px;font-size:13.5px;border-radius:999px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:2px 0 14px}
+.chips button{padding:7px 12px;font-size:13px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chips button em{font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(100,116,139,.14);color:var(--mu)}
+.chips button.on em{background:rgba(255,255,255,.22);color:#ecfdf5}
+.catsel-wrap{display:none;flex:1;min-width:160px}
+.catsel{width:100%;font:inherit;font-size:13.5px;font-weight:600;color:var(--tx);background:var(--card);border:1px solid var(--ln);border-radius:11px;padding:9px 12px;box-shadow:var(--sh)}
+.catsel:focus{outline:0;border-color:var(--ac)}
+.filterbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filterbar .chips{padding:0;flex:1}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .svc{display:flex;align-items:center;gap:12px;padding:14px 16px;min-width:0;transition:transform .14s,border-color .14s,box-shadow .14s}
 .svc:hover{border-color:var(--ac);transform:translateY(-2px);box-shadow:var(--sh2)}
@@ -136,6 +148,38 @@ h3{margin:0 0 12px;font-size:17px;font-weight:700;letter-spacing:-.01em}
 .hero .badge.down{color:#b91c1c}
 .empty-state{grid-column:1/-1;text-align:center;padding:28px 20px;color:var(--mu);background:var(--card);border:1px dashed var(--ln);border-radius:var(--rad)}
 .empty-state b{display:block;color:var(--tx);font-size:16px;margin-bottom:4px}
+
+/* View switcher + Cards & Table views */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:36px 0 14px}
+.toolbar .sech{margin:0}
+.vswitch{display:inline-flex;align-items:center;gap:3px;padding:4px;background:var(--card);border:1px solid var(--ln);border-radius:12px;box-shadow:var(--sh)}
+.vswitch button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:7px 12px;border-radius:9px;font-size:13px;color:var(--tx2);box-shadow:none}
+.vswitch button:hover{background:var(--bg2);color:var(--tx);box-shadow:none}
+.vswitch button.on{background:#065f46;color:#fff}
+.vswitch svg{width:15px;height:15px;flex:none}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.vcard{display:flex;flex-direction:column;gap:12px;padding:18px;transition:transform .14s,border-color .14s,box-shadow .14s}
+.vcard:hover{border-color:var(--ac);transform:translateY(-2px);box-shadow:var(--sh2)}
+.vcard-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vcard .ico{width:50px;height:50px;border-radius:13px}
+.vcard .ico img{width:34px;height:34px}
+.vcard b{font-size:16px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vcard .dom{font-size:12.5px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:start}
+.vcard-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mu);padding-top:10px;border-top:1px solid var(--ln)}
+.vcard-meta strong{color:var(--tx);font-weight:700}
+.vcard-cta{font-size:13px;font-weight:700;color:var(--br)}
+.tscroll{background:var(--card);border:1px solid var(--ln);border-radius:var(--rad);overflow-x:auto;box-shadow:var(--sh)}
+.stbl{width:100%;border-collapse:collapse;font-size:14px;min-width:660px}
+.stbl th{text-align:start;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);background:var(--bg2);padding:12px 14px;border-bottom:1px solid var(--ln);white-space:nowrap}
+.stbl td{padding:11px 14px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.stbl tbody tr:last-child td{border-bottom:0}
+.stbl tbody tr:hover{background:rgba(16,185,129,.05)}
+.tcell{display:flex;align-items:center;gap:10px;font-weight:700}
+.tcell .ico{width:32px;height:32px;border-radius:8px}
+.tcell .ico img{width:22px;height:22px}
+.tdom{color:var(--mu);font-size:13px;direction:ltr;text-align:start}
+.tlink{color:var(--br);font-weight:700;font-size:13px;white-space:nowrap}
+.tlink:hover{text-decoration:underline}
 
 /* How-it-works 3-step strip on home */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:12px}
@@ -227,13 +271,42 @@ footer h4{margin:0 0 12px;color:#fff;font-size:13px;text-transform:uppercase;let
 .demo{background:#fef3c7;color:#92400e;text-align:center;font-size:13px;padding:5px;font-weight:600}
 
 @media(max-width:860px){
+  .wrap{padding:0 14px}
   .chips{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
   .cols,.pcols,.fgrid{grid-template-columns:minmax(0,1fr)}
   .pside{position:static}
-  nav{order:3;flex-basis:100%;padding-inline-start:0}
-  header{position:static}
-  .logo{flex:1}
+  #b-menu{display:grid}
+  nav{display:none;position:absolute;top:100%;inset-inline-start:0;inset-inline-end:0;background:var(--card);border-bottom:1px solid var(--ln);box-shadow:var(--sh2);padding:10px 14px 14px;flex-direction:column;gap:4px;overflow:visible;z-index:30}
+  header.open nav{display:flex}
+  nav a{padding:11px 14px;border-radius:10px;font-size:15px}
+  header{position:sticky;top:0}
+  header .wrap{position:relative;gap:8px;min-width:0}
+  .logo{font-size:16.5px;min-width:0;gap:8px}
+  .logo svg{width:30px;height:30px}
+  .hdr-act{gap:6px}
+  .ibtn{width:35px;height:35px}
+  .langbtn{height:35px;padding:0 11px;font-size:12.5px}
   .article{padding:22px 18px}
+}
+@media(max-width:720px){
+  .chips{display:none}
+  .catsel-wrap{display:block}
+  .filterbar{margin-bottom:12px}
+}
+@media(max-width:560px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:-36px}
+  .stat{padding:14px}
+  .stat strong{font-size:22px}
+  .grid,.cards-grid{grid-template-columns:minmax(0,1fr)}
+  .hero{padding:36px 0 64px}
+  .hero h1{font-size:26px}
+  .hero p{font-size:14.5px}
+  .vswitch button span{display:none}
+  .vswitch button{padding:7px 10px}
+  .tclock .cdate{display:none}
+  .share{width:46px;height:46px;padding:0;border-radius:50%;justify-content:center;inset-inline-end:14px;bottom:14px}
+  .share span{display:none}
+  .share svg{width:18px;height:18px}
 }
 </style>
 </head>
@@ -265,6 +338,11 @@ footer h4{margin:0 0 12px;color:#fff;font-size:13px;text-transform:uppercase;let
   var ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
   var ICON_EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
   var ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
+  var ICON_MENU = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+  var ICON_CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+  var ICON_GRID = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
+  var ICON_CARDS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg>';
+  var ICON_TABLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg>';
   var LOGO_SVG = '<svg viewBox="0 0 128 128" width="36" height="36" aria-hidden="true"><defs><linearGradient id="dspkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#022c22"/><stop offset="55%" stop-color="#065f46"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs><rect width="128" height="128" rx="30" fill="url(#dspkG)"/><polyline points="18,72 37,72 49,44 63,92 77,32 90,72 110,72" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="99" cy="29" r="14" fill="#34d399" fill-opacity=".28"/><circle cx="99" cy="29" r="8.5" fill="#34d399"/></svg>';
 
   function store(k, v) {
@@ -339,6 +417,22 @@ footer h4{margin:0 0 12px;color:#fff;font-size:13px;text-transform:uppercase;let
     ctaT: ["Check a service right now", "ابھی کسی سروس کی حالت دیکھیں"],
     ctaD: ["View live outage reports and website status for 100 Pakistani services.", "100 پاکستانی سروسز کی لائیو رپورٹس اور ویب سائٹ چیک دیکھیں۔"],
     ctaB: ["Browse All Services", "تمام سروسز دیکھیں"],
+    vGrid: ["Compact", "مختصر"], vCards: ["Cards", "کارڈز"], vTable: ["Table", "ٹیبل"],
+    tblSvc: ["Service", "سروس"], tblCat: ["Category", "قسم"], tblSite: ["Website", "ویب سائٹ"], tblSt: ["Status", "اسٹیٹس"], tblUp: ["24h Uptime", "24 گھنٹے اپ ٹائم"], tblAct: ["Action", "دیکھیں"],
+    checkSt: ["Check status", "اسٹیٹس دیکھیں"],
+    hfaqT: ["Frequently asked questions", "اکثر پوچھے جانے والے سوالات"],
+    hq1: ["How does DownStatusPK check if a service is down in Pakistan?", "DownStatusPK کیسے چیک کرتا ہے کہ کوئی سروس پاکستان میں بند ہے؟"],
+    ha1: ["DownStatusPK combines real-time outage reports sent by visitors in Pakistan over the last 24 hours with automated website checks run roughly every 10 minutes across 100 services.", "DownStatusPK پچھلے 24 گھنٹوں کی صارفین کی رپورٹس اور تقریباً ہر 10 منٹ بعد ہونے والے خودکار ویب سائٹ چیک کو یکجا کرتا ہے۔"],
+    hq2: ["Which Pakistani services are monitored?", "کون سی پاکستانی سروسز مانیٹر کی جاتی ہیں؟"],
+    ha2: ["100 major services across 8 categories: Telecom & ISPs, Mobile Wallets & Fintech (JazzCash, Easypaisa, SadaPay, NayaPay), Banks, Government & Utilities (NADRA, FBR, LESCO, K-Electric, SSGC), Social Apps, E-Commerce, Education Boards and Travel.", "8 اقسام میں 100 سروسز: ٹیلی کام و انٹرنیٹ، موبائل والٹ، بینک، سرکاری و یوٹیلیٹی پورٹل (نادرا، ایف بی آر، لیسکو، کے الیکٹرک، ایس ایس جی سی)، سوشل ایپس، شاپنگ، تعلیمی بورڈز اور سفر۔"],
+    hq3: ["Why does a website show Opening while the mobile app is not working?", "ویب سائٹ کھل رہی ہو مگر موبائل ایپ بند ہو، ایسا کیوں؟"],
+    ha3: ["The automated check only tests the public website. Mobile apps, ATM networks, OTP SMS gateways and payment switches run on separate servers that can go down independently.", "خودکار چیک صرف ویب سائٹ کو دیکھتا ہے۔ موبائل ایپ، اے ٹی ایم، او ٹی پی اور ادائیگی کے سرورز الگ ہوتے ہیں جن میں علیحدہ مسئلہ آ سکتا ہے۔"],
+    hq4: ["What does 'Not checked' mean?", "'چیک نہیں ہوا' کا کیا مطلب ہے؟"],
+    ha4: ["It means the service is app/game/system-only (like PUBG Mobile or Raast), or its firewall challenged or blocked automated requests. It does not automatically mean the site is down — check user reports below.", "اس کا مطلب ہے کہ سروس صرف ایپ/سسٹم ہے یا اس کے فائر وال نے خودکار چیک روک دیا ہے۔ یہ بندش کی تصدیق نہیں — صارفین کی رپورٹس دیکھیں۔"],
+    hq5: ["Is DownStatusPK an official website for these banks or companies?", "کیا DownStatusPK ان بینکوں یا کمپنیوں کی آفیشل ویب سائٹ ہے؟"],
+    ha5: ["No. DownStatusPK is completely independent and is not affiliated with, endorsed by, or operated by any listed company or government body.", "نہیں۔ DownStatusPK مکمل آزاد ویب سائٹ ہے اور کسی کمپنی یا سرکاری ادارے سے منسلک نہیں۔"],
+    hq6: ["How can I report an outage or suggest a new Pakistani service?", "میں بندش کیسے رپورٹ کروں یا نئی سروس کیسے تجویز کروں؟"],
+    ha6: ["Open any service page and tap the problem you face or 'Working fine' (one vote every 15 minutes). To suggest a new service or report a wrong URL, use the Contact Us page.", "کسی بھی سروس صفحے پر اپنا مسئلہ منتخب کریں یا 'ٹھیک چل رہا ہے' ووٹ دیں۔ نئی سروس یا غلط لنک کے لیے رابطہ صفحہ استعمال کریں۔"],
     name: ["Your name", "آپ کا نام"], mail: ["Your email", "آپ کا ای میل"], msg: ["Message", "پیغام"], sent: ["Message sent successfully. We will reply soon.", "پیغام بھیج دیا گیا۔ ہم جلد جواب دیں گے۔"],
     badgeInfo: ["Information", "معلومات"], badgeLegal: ["Legal", "قانونی"], badgeSup: ["Support", "مدد"],
     upd: ["Last updated: January 2027", "آخری اپڈیٹ: جنوری 2027"],
@@ -351,7 +445,17 @@ footer h4{margin:0 0 12px;color:#fff;font-size:13px;text-transform:uppercase;let
   };
   function t(k) { return T[k] ? T[k][lang === "ur" ? 1 : 0] : k; }
   var CATS = {"Telecom":"ٹیلی کام","Wallets & Fintech":"والٹ اور فن ٹیک","Banking":"بینک","Government & Utilities":"سرکاری اور یوٹیلیٹی","Social & Global Apps":"سوشل ایپس","E-Commerce & Delivery":"شاپنگ اور ڈیلیوری","Education & Jobs":"تعلیم اور نوکریاں","News, Media & Travel":"خبریں اور سفر"};
+  var CATS_SHORT = {"Telecom":["Telecom","ٹیلی کام"],"Wallets & Fintech":["Wallets","والٹس"],"Banking":["Banking","بینک"],"Government & Utilities":["Gov & Utils","سرکاری"],"Social & Global Apps":["Apps","ایپس"],"E-Commerce & Delivery":["Shopping","شاپنگ"],"Education & Jobs":["Education","تعلیم"],"News, Media & Travel":["Media & Travel","میڈیا"]};
   function cat(c) { return lang === "ur" ? (CATS[c] || c) : c; }
+  function catShort(c) { var s = CATS_SHORT[c]; return s ? s[lang === "ur" ? 1 : 0] : c; }
+  function pktClock() {
+    try {
+      var now = new Date();
+      var d = now.toLocaleDateString("en-PK", { timeZone: "Asia/Karachi", weekday: "short", day: "numeric", month: "short", year: "numeric" });
+      var tm = now.toLocaleTimeString("en-PK", { timeZone: "Asia/Karachi", hour: "numeric", minute: "2-digit", hour12: true }).toUpperCase();
+      return '<span class="cdate">' + d + " &middot; </span><span>" + tm + " PKT</span>";
+    } catch (e) { return ""; }
+  }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
   function fill(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
   function on(id, ev, fn) { var el = document.getElementById(id); if (el) el["on" + ev] = fn; }
@@ -465,16 +569,18 @@ footer h4{margin:0 0 12px;color:#fff;font-size:13px;text-transform:uppercase;let
     ["disclaimer", "disclaimer", "badgeLegal", "pSubDisc"]
   ];
 
+  var clkTimer = null;
   function shell(body, active) {
     var l = function (h, k, cur) { return '<a href="' + h + '"' + (cur ? ' aria-current="page"' : "") + ">" + t(k) + "</a>"; };
     var catLinks = Object.keys(CATS).slice(0, 6).map(function (c) { return '<a href="' + catUrl(c) + '">' + cat(c) + "</a>"; }).join("");
     var infoLinks = INFO_PAGES.map(function (p) { return '<a href="' + url(p[1]) + '">' + t(p[0]) + "</a>"; }).join("");
     fill("dspk-app",
-      '<div class="top"><div class="wrap" id="ticker"><span class="dot" aria-hidden="true"></span><span><b>DownStatusPK</b> &middot; ' + t("liveMon").replace("{n}", Object.keys(SVC).length) + "</span></div></div>" +
-      '<header><div class="wrap"><a class="logo" href="' + url() + '">' + LOGO_SVG + '<span>DownStatus<b>PK</b></span></a><nav aria-label="Main navigation">' +
+      '<div class="top"><div class="wrap"><div class="tleft" id="ticker"><span class="dot" aria-hidden="true"></span><span><b>DownStatusPK</b> &middot; ' + t("liveMon").replace("{n}", Object.keys(SVC).length) + '</span></div><div class="tclock" id="pkt-clock" aria-label="Pakistan Standard Time">' + pktClock() + "</div></div></div>" +
+      '<header id="hdr"><div class="wrap"><a class="logo" href="' + url() + '">' + LOGO_SVG + '<span>DownStatus<b>PK</b></span></a><nav id="mnav" aria-label="Main navigation">' +
       l(url(), "home", active === "home") + l(url() + "?c=1", "services", active === "services") + l(url("how-it-works"), "how", active === "how") + l(url("about-us"), "about", active === "about") + l(url("contact-us"), "contact", active === "contact") +
       '</nav><div class="hdr-act"><button class="ibtn" id="b-theme" type="button" aria-label="Toggle dark mode" title="Toggle theme">' + (theme === "dark" ? ICON_SUN : ICON_MOON) + '</button>' +
-      '<button class="langbtn" id="b-lang" type="button">' + (lang === "ur" ? "EN" : "اردو") + "</button></div></div></header>" +
+      '<button class="langbtn" id="b-lang" type="button">' + (lang === "ur" ? "EN" : "اردو") + '</button>' +
+      '<button class="ibtn" id="b-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">' + ICON_MENU + '</button></div></div></header>' +
       (DEMO ? '<div class="demo">Local preview: demo data</div>' : "") +
       "<main>" + body + "</main>" +
       '<footer><div class="wrap"><div class="fgrid">' +
@@ -485,14 +591,25 @@ footer h4{margin:0 0 12px;color:#fff;font-size:13px;text-transform:uppercase;let
       '<button class="share" id="b-share" type="button">' + ICON_SHARE + "<span>" + t("share") + "</span></button>");
     on("b-theme", "click", function () { store("dspk_theme", theme === "dark" ? "light" : "dark"); location.reload(); });
     on("b-lang", "click", function () { store("dspk_lang", lang === "ur" ? "en" : "ur"); location.reload(); });
+    on("b-menu", "click", function () {
+      var h = document.getElementById("hdr");
+      if (!h) return;
+      var open = h.classList.toggle("open");
+      this.setAttribute("aria-expanded", open ? "true" : "false");
+      this.innerHTML = open ? ICON_CLOSE : ICON_MENU;
+    });
     on("b-share", "click", function () {
       if (navigator.share) navigator.share({ title: document.title, url: location.href }).catch(function () {});
       else window.open("https://wa.me/?text=" + encodeURIComponent(document.title + " " + location.href), "_blank", "noopener");
     });
+    if (!clkTimer) {
+      clkTimer = setInterval(function () { fill("pkt-clock", pktClock()); }, 30000);
+    }
   }
 
   function home(scroll, initCat) {
     var origin = location.origin && location.origin !== "null" ? location.origin : "https://downstatuspk.blogspot.com";
+    var homeFaqs = [1, 2, 3, 4, 5, 6].map(function (n) { return [t("hq" + n), t("ha" + n)]; });
     applySEO({
       title: "DownStatusPK — Is It Down in Pakistan? Live Outage & Service Status",
       desc: "Check live outage reports, Up vs Down votes and automated website status for 100 Pakistani banks, mobile wallets (JazzCash, Easypaisa, SadaPay), internet providers (PTCL, Nayatel), utilities (LESCO, K-Electric, SSGC), NADRA and apps.",
@@ -518,18 +635,21 @@ footer h4{margin:0 0 12px;color:#fff;font-size:13px;text-transform:uppercase;let
         {
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "How does DownStatusPK check if a service is down in Pakistan?", "acceptedAnswer": { "@type": "Answer", "text": "DownStatusPK combines real-time visitor outage reports from the last 24 hours with automated website checks every ~10 minutes across 100 Pakistani services." } },
-            { "@type": "Question", "name": "Which Pakistani services are monitored on DownStatusPK?", "acceptedAnswer": { "@type": "Answer", "text": "100 major services including Telecom & ISPs, Mobile Wallets & Fintech, Pakistani Banks, Government & Utility portals (NADRA, FBR, LESCO, K-Electric, SSGC), Social Apps, E-Commerce, Education Boards and Travel platforms." } }
-          ]
+          "mainEntity": [1, 2, 3, 4, 5, 6].map(function (n) {
+            return { "@type": "Question", "name": T["hq" + n][0], "acceptedAnswer": { "@type": "Answer", "text": T["ha" + n][0] } };
+          })
         }
       ]
     });
     var ids = Object.keys(SVC), chosen = initCat && CATS[initCat] ? initCat : "", query = "";
+    var savedView = store("dspk_view");
+    var view = (savedView === "cards" || savedView === "table") ? savedView : "grid";
     var stat = function (cls, label, id, v) { return '<div class="card stat ' + cls + '"><small>' + label + '</small><strong id="' + id + '">' + v + "</strong></div>"; };
     var cats = [""].concat(Object.keys(CATS));
     var popIds = ["jazzcash", "easypaisa", "hbl", "ptcl", "whatsapp", "nadra"];
     var popLinks = popIds.map(function (pid) { return '<a href="' + href(pid) + '">' + esc(SVC[pid].n) + "</a>"; }).join("");
+    var vbtn = function (k, ic, lb) { return '<button type="button" data-v="' + k + '" aria-label="' + lb + '" title="' + lb + '"' + (view === k ? ' class="on"' : "") + ">" + ic + "<span>" + lb + "</span></button>"; };
+    var faqHtml = homeFaqs.map(function (qa) { return "<details><summary>" + qa[0] + "</summary><p>" + qa[1] + "</p></details>"; }).join("");
     shell(
       '<section class="hero"><div class="wrap">' +
         '<span class="pill"><span class="dot" aria-hidden="true"></span>' + t("pill") + "</span>" +
@@ -541,15 +661,29 @@ footer h4{margin:0 0 12px;color:#fff;font-size:13px;text-transform:uppercase;let
         '<div class="stats">' + stat("", t("services"), "s1", ids.length) + stat("s-rep", t("r24"), "s2", "0") + stat("s-dn", t("webdown"), "s3", "-") + stat("s-tm", t("checked"), "s4", "-") + "</div>" +
         '<div class="sech"><h2>' + t("most") + "</h2></div>" +
         '<div class="grid" id="most"><div class="empty-state"><b>' + (ready ? t("quietTitle") : t("setup")) + "</b>" + (ready ? t("quietSub") : "") + "</div></div>" +
-        '<div class="sech" id="all"><h2>' + t("explore") + '</h2><small id="cnt"></small></div>' +
-        '<div class="chips" id="chips">' + cats.map(function (c) { return '<button type="button" data-c="' + esc(c) + '"' + (c === chosen ? ' class="on"' : "") + ">" + (c === "" ? t("all") : cat(c)) + "</button>"; }).join("") + "</div>" +
-        '<div class="grid" id="list"></div>' +
+        '<div class="toolbar" id="all"><div class="sech"><h2>' + t("explore") + '</h2><small id="cnt"></small></div>' +
+          '<div class="vswitch" id="vswitch" role="group" aria-label="View mode">' + vbtn("grid", ICON_GRID, t("vGrid")) + vbtn("cards", ICON_CARDS, t("vCards")) + vbtn("table", ICON_TABLE, t("vTable")) + "</div>" +
+        "</div>" +
+        '<div class="filterbar">' +
+          '<div class="chips" id="chips">' + cats.map(function (c) {
+            var n = c === "" ? ids.length : ids.filter(function (id) { return SVC[id].c === c; }).length;
+            var lb = c === "" ? t("all") : catShort(c);
+            return '<button type="button" data-c="' + esc(c) + '"' + (c === chosen ? ' class="on"' : "") + ">" + lb + "<em>" + n + "</em></button>";
+          }).join("") + "</div>" +
+          '<div class="catsel-wrap"><select class="catsel" id="catsel" aria-label="Filter by category">' + cats.map(function (c) {
+            var n = c === "" ? ids.length : ids.filter(function (id) { return SVC[id].c === c; }).length;
+            return '<option value="' + esc(c) + '"' + (c === chosen ? ' selected="selected"' : "") + ">" + (c === "" ? t("all") : cat(c)) + " (" + n + ")</option>";
+          }).join("") + "</select></div>" +
+        "</div>" +
+        '<div id="list"></div>' +
         '<div class="sech"><h2>' + t("hiw") + '</h2><small><a href="' + url("how-it-works") + '" style="text-decoration:underline;color:var(--br);font-weight:600">' + t("how") + " &rarr;</a></small></div>" +
         '<div class="steps">' +
           '<div class="card step"><div class="num">1</div><b>' + t("s1t") + "</b><p>" + t("s1d") + "</p></div>" +
           '<div class="card step"><div class="num">2</div><b>' + t("s2t") + "</b><p>" + t("s2d") + "</p></div>" +
           '<div class="card step"><div class="num">3</div><b>' + t("s3t") + "</b><p>" + t("s3d") + "</p></div>" +
         "</div>" +
+        '<div class="sech"><h2>' + t("hfaqT") + "</h2></div>" +
+        '<div class="card">' + faqHtml + "</div>" +
       "</div>",
       scroll ? "services" : "home"
     );
@@ -557,16 +691,51 @@ footer h4{margin:0 0 12px;color:#fff;font-size:13px;text-transform:uppercase;let
       var s = SVC[id];
       return '<a class="card svc" href="' + href(id) + '">' + icon(id, s) + "<div><b>" + esc(s.n) + "</b><small>" + (extra || cat(s.c)) + "</small></div>" + badge(id) + "</a>";
     }
+    function vcard(id) {
+      var s = SVC[id], x = statusData && statusData[id];
+      var upt = x && x.uptime24h !== null && x.uptime24h !== undefined && s.k !== "game" && s.k !== "system" ? x.uptime24h + "%" : "-";
+      return '<a class="card vcard" href="' + href(id) + '">' +
+        '<div class="vcard-top">' + icon(id, s) + badge(id) + "</div>" +
+        '<div><b>' + esc(s.n) + '</b><div class="dom">' + esc(s.d) + "</div><small class=\"mu\">" + cat(s.c) + "</small></div>" +
+        '<div class="vcard-meta"><span>' + t("uptime") + ": <strong>" + upt + '</strong></span><span class="vcard-cta">' + t("checkSt") + " &rarr;</span></div>" +
+      "</a>";
+    }
+    function table(out) {
+      var rows = out.map(function (id) {
+        var s = SVC[id], x = statusData && statusData[id];
+        var upt = x && x.uptime24h !== null && x.uptime24h !== undefined && s.k !== "game" && s.k !== "system" ? x.uptime24h + "%" : "-";
+        return "<tr><td><a class=\"tcell\" href=\"" + href(id) + "\">" + icon(id, s) + "<span>" + esc(s.n) + "</span></a></td>" +
+          "<td>" + cat(s.c) + '</td><td class="tdom">' + esc(s.d) + "</td><td>" + badge(id) + "</td><td>" + upt + '</td><td><a class="tlink" href="' + href(id) + '">' + t("checkSt") + " &rarr;</a></td></tr>";
+      }).join("");
+      return '<div class="tscroll"><table class="stbl"><thead><tr><th>' + t("tblSvc") + "</th><th>" + t("tblCat") + "</th><th>" + t("tblSite") + "</th><th>" + t("tblSt") + "</th><th>" + t("tblUp") + "</th><th>" + t("tblAct") + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
+    }
     function list() {
       var out = ids.filter(function (id) { return (!chosen || SVC[id].c === chosen) && (SVC[id].n.toLowerCase().indexOf(query) >= 0 || SVC[id].d.toLowerCase().indexOf(query) >= 0 || SVC[id].c.toLowerCase().indexOf(query) >= 0); });
       fill("cnt", t("showing").replace("{n}", out.length));
-      fill("list", out.length ? out.map(function (id) { return card(id); }).join("") : '<div class="empty-state"><b>' + t("nomatch") + "</b></div>");
+      if (!out.length) { fill("list", '<div class="empty-state"><b>' + t("nomatch") + "</b></div>"); return; }
+      if (view === "table") fill("list", table(out));
+      else if (view === "cards") fill("list", '<div class="cards-grid">' + out.map(vcard).join("") + "</div>");
+      else fill("list", '<div class="grid">' + out.map(function (id) { return card(id); }).join("") + "</div>");
     }
+    on("vswitch", "click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      view = b.getAttribute("data-v");
+      store("dspk_view", view);
+      Array.prototype.forEach.call(this.children, function (x) { x.className = x === b ? "on" : ""; });
+      list();
+    });
     on("q", "input", function (e) { query = e.target.value.trim().toLowerCase(); list(); if (query) document.getElementById("all").scrollIntoView(); });
     on("chips", "click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
       chosen = b.getAttribute("data-c");
       Array.prototype.forEach.call(this.children, function (x) { x.className = x === b ? "on" : ""; });
+      var sel = document.getElementById("catsel"); if (sel) sel.value = chosen;
+      list();
+    });
+    on("catsel", "change", function () {
+      chosen = this.value;
+      var ch = document.getElementById("chips");
+      if (ch) Array.prototype.forEach.call(ch.children, function (x) { x.className = x.getAttribute("data-c") === chosen ? "on" : ""; });
       list();
     });
     list();
@@ -791,7 +960,11 @@ footer h4{margin:0 0 12px;color:#fff;font-size:13px;text-transform:uppercase;let
       '<h2>1. User reports (last 24 hours)</h2><p>Every service page lets visitors tap the exact issue they are experiencing — for example OTP not arriving, transfer failed, no signal, slow speed or bill portal down — or vote "Working fine for me". Each browser can submit one report per service every 15 minutes to prevent spam.</p>' +
       '<h2>2. Automated website check (~every 10 minutes)</h2><p>Our automated checker sends a standard request to each listed service\'s official website and records one of four states:</p><ul><li><b>Opening:</b> the website responded normally (HTTP 200–399).</li><li><b>Slow:</b> the website responded, but took longer than 5 seconds.</li><li><b>Not opening:</b> the server returned a 5xx error or failed to connect after retry.</li><li><b>Not checked:</b> the request was blocked/challenged by a firewall (e.g. Cloudflare 403/503), timed out, or the service is app/game/system-only.</li></ul>' +
       '<h2>3. Website check vs. mobile app</h2><div class="callout warn">The automated check tests the public website only. A mobile app, ATM network, OTP SMS gateway or backend payment switch can still experience problems even when the website opens normally.</div>' +
-      '<h2>4. Why community sharing helps</h2><p>During sudden outages, user reports show real impact much faster than automated checks alone. Sharing a service page with friends or colleagues helps everyone see the real picture sooner.</p>',
+      '<h2>4. Why community sharing helps</h2><p>During sudden outages, user reports show real impact much faster than automated checks alone. Sharing a service page with friends or colleagues helps everyone see the real picture sooner.</p>' +
+      '<h2>Quick FAQs</h2>' +
+      '<details><summary>How often do automated website checks run?</summary><p>Roughly every 10 minutes using GitHub Actions, recording up to 24 hours of history and uptime percentage.</p></details>' +
+      '<details><summary>Why can I only vote once every 15 minutes?</summary><p>A 15-minute cooldown per service keeps the data fair and reduces accidental double clicks or spam.</p></details>' +
+      '<details><summary>Does DownStatusPK fix my bank or internet issue?</summary><p>No — we only show live outage status and community reports. Please contact the official helpline for account help.</p></details>',
       '<h2>1. صارفین کی رپورٹس (پچھلے 24 گھنٹے)</h2><p>صارفین اپنا اصل مسئلہ (او ٹی پی، ٹرانسفر، سگنل، سست انٹرنیٹ یا بل پورٹل) رپورٹ کر سکتے ہیں یا "ٹھیک چل رہا ہے" ووٹ دے سکتے ہیں۔ سپیم روکنے کے لیے ایک براؤزر ہر 15 منٹ بعد ایک ووٹ دے سکتا ہے۔</p>' +
       '<h2>2. ویب سائٹ کا خودکار چیک (تقریباً ہر 10 منٹ)</h2><ul><li><b>کھل رہی ہے:</b> ویب سائٹ عام طور پر جواب دے رہی ہے۔</li><li><b>سست:</b> جواب 5 سیکنڈ سے زیادہ میں ملا۔</li><li><b>نہیں کھل رہی:</b> سرور خرابی یا رابطہ ناکام۔</li><li><b>چیک نہیں ہوا:</b> فائر وال/بلاکنگ یا صرف ایپ/سسٹم سروس۔</li></ul>' +
       '<div class="callout warn">خودکار چیک صرف ویب سائٹ کا ہوتا ہے۔ ویب سائٹ کھلنے کے باوجود موبائل ایپ، اے ٹی ایم یا او ٹی پی میں مسئلہ ہو سکتا ہے۔</div>'
