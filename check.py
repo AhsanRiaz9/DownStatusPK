@@ -12,6 +12,10 @@ from concurrent.futures import ThreadPoolExecutor
 SITES_FILE = os.environ.get("SITES_FILE", "websites.json")
 STATUS_FILE = os.environ.get("STATUS_FILE", "status.json")
 PROXIES_FILE = os.environ.get("PROXIES_FILE", "proxies.json")
+PROXYSCRAPE_API = (
+    "https://api.proxyscrape.com/v2/"
+    "?request=displayproxies&protocol=http&country=PK&timeout=10000"
+)
 TIMEOUT = 15            # seconds (direct check)
 PROXY_TIMEOUT = 10      # seconds (fallback proxy check)
 PROXY_PROBE_TIMEOUT = 6 # seconds (one-time live proxy filter)
@@ -69,21 +73,40 @@ def check(site):
     return site, result
 
 
+def fetch_proxyscrape():
+    """ProxyScrape ki official public PK HTTP API se fresh IPs laata hai (no HTML scraping)."""
+    try:
+        req = urllib.request.Request(PROXYSCRAPE_API, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=8, context=SSL_CTX) as res:
+            txt = res.read(32 * 1024).decode("utf-8", errors="ignore")
+        out = []
+        for line in txt.splitlines():
+            line = line.strip()
+            if ":" in line and line[0].isdigit():
+                out.append(line if line.startswith("http") else f"http://{line}")
+        return out
+    except Exception:
+        return []
+
+
 def load_proxies():
-    """Local proxies.json se unique proxy URLs load karta hai (no live scraping)."""
+    """Local proxies.json + optional ProxyScrape API se unique HTTP/HTTPS proxy URLs."""
+    urls = []
     try:
         with open(PROXIES_FILE, encoding="utf-8") as f:
             data = json.load(f)
         raw = data.get("proxies", data) if isinstance(data, dict) else data
-        urls = []
         for item in raw:
             u = item["url"] if isinstance(item, dict) else str(item)
             u = u.strip()
             if u.startswith(("http://", "https://")) and u not in urls:
                 urls.append(u)
-        return urls
     except (OSError, ValueError, TypeError, KeyError):
-        return []
+        pass
+    for u in fetch_proxyscrape():
+        if u not in urls:
+            urls.append(u)
+    return urls
 
 
 def probe_proxy(proxy_url):
