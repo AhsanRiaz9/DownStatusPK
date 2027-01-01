@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1.0' name='viewport'/>
+  <title><data:blog.pageTitle/></title>
+  <b:if cond='data:blog.metaDescription != &quot;&quot;'>
+    <meta expr:content='data:blog.metaDescription' name='description'/>
+  </b:if>
+  <link expr:href='data:blog.canonicalUrl' rel='canonical'/>
+  <link href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Noto+Nastaliq+Urdu:wght@400;700&amp;display=swap' rel='stylesheet'/>
+  <!-- AdSense / Monetag ka head code yahan lagayein -->
+  <b:skin><![CDATA[
+:root{--bg:#f4f7f6;--card:#fff;--tx:#0f172a;--mu:#5b6877;--ln:#e2e8f0;--br:#065f46;--ac:#10b981;--dk:#022c22;--bad:#dc2626;--warn:#d97706}
+[data-theme="dark"]{--bg:#0b1220;--card:#131d2f;--tx:#e8eef6;--mu:#9aa9bd;--ln:#26344c;--br:#34d399}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.55}
+[lang="ur"] body{font-family:'Noto Nastaliq Urdu',serif;line-height:2.1}
+a{color:inherit;text-decoration:none}
+#blogger-hidden-shell{display:none!important}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+.top{background:var(--dk);color:#d1fae5;font-size:13px}
+.top .wrap{display:flex;gap:20px;padding-top:9px;padding-bottom:9px;overflow-x:auto;white-space:nowrap}
+.top b{color:#fff}
+header{background:var(--card);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.logo i{width:36px;height:36px;border-radius:9px;background:var(--dk);color:var(--ac);display:grid;place-items:center;font-style:normal}
+nav{display:flex;gap:4px;flex:1;overflow-x:auto;white-space:nowrap}
+nav a{padding:8px 12px;border-radius:8px;font-size:14px}
+nav a:hover{background:rgba(16,185,129,.15)}
+button{font:inherit;cursor:pointer;color:var(--tx);background:var(--card);border:1px solid var(--ln);border-radius:24px;padding:9px 16px}
+button:hover{border-color:var(--ac)}
+button:disabled{opacity:.5;cursor:default}
+button.on{background:#065f46;border-color:#065f46;color:#fff}
+.hero{background:linear-gradient(120deg,#022c22,#065f46 70%,#0f766e);color:#fff;padding:48px 0 76px}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:10px 0;max-width:720px}
+[lang="ur"] .hero h1{line-height:1.9}
+.hero p{max-width:620px;color:#d1fae5}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:4px 14px;font-size:13px}
+.search{width:100%;max-width:520px;padding:14px 18px;border-radius:12px;border:0;font:inherit;color:#0f172a;background:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:-44px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:18px}
+.stats small{color:var(--mu);text-transform:uppercase;font-size:12px;font-weight:700}
+.stats strong{display:block;font-size:26px}
+h2{font-size:26px;margin:36px 0 10px}
+h3{margin:0 0 10px;font-size:18px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.svc{display:flex;align-items:center;gap:12px;padding:14px;min-width:0}
+.svc:hover{border-color:var(--ac)}
+.svc div{flex:1;min-width:0}
+.svc b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.svc small,.mu{color:var(--mu)}
+.ico{width:36px;height:36px;border-radius:9px;background:#fff;border:1px solid var(--ln);display:grid;place-items:center;flex:none;overflow:hidden;color:#065f46;font-weight:800}
+.ico img{width:26px;height:26px}
+.badge{font-size:12px;font-weight:700;border-radius:12px;padding:3px 9px;background:rgba(100,116,139,.15);color:var(--mu);white-space:nowrap}
+.badge.up{background:rgba(16,185,129,.16);color:var(--br)}
+.badge.slow{background:rgba(217,119,6,.16);color:var(--warn)}
+.badge.down{background:rgba(220,38,38,.15);color:var(--bad)}
+.hero .badge{background:#fff}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.cols>div{display:flex;flex-direction:column;gap:16px;min-width:0}
+.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.other{display:flex;gap:8px;margin-top:10px}
+.other[hidden]{display:none}
+input,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--ln);border-radius:9px;padding:11px;width:100%;min-width:0}
+.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--ln)}
+.bar span:first-child{background:var(--ac)}
+.bar span:last-child{background:var(--bad)}
+.graph{width:100%;height:auto;display:block}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);direction:ltr}
+.hist{display:flex;gap:1px;height:30px;direction:ltr}
+.hist i{flex:1;background:var(--ln);border-radius:1px}
+.hist i.u{background:var(--ac)}.hist i.s{background:var(--warn)}.hist i.d{background:var(--bad)}
+.alert{background:rgba(220,38,38,.12);border:1px solid var(--bad);border-radius:12px;padding:12px 16px}
+ul{padding-inline-start:18px;margin:0}
+li{overflow-wrap:anywhere}
+details{border-bottom:1px solid var(--ln);padding:10px 0}
+summary{cursor:pointer;font-weight:700}
+.page{max-width:760px;margin:24px auto}
+.page form{display:grid;gap:10px}
+footer{background:var(--dk);color:#a7f3d0;margin-top:48px;padding:28px 0;font-size:14px}
+footer a{display:inline-block;margin-inline-end:16px;margin-bottom:6px;text-decoration:underline}
+.share{position:fixed;inset-inline-start:16px;bottom:16px;background:#065f46;color:#fff;border:0;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:6}
+@media(max-width:780px){.cols{grid-template-columns:minmax(0,1fr)}nav{order:3;flex-basis:100%}header{position:static}.logo{flex:1}}
+.demo{background:#fef3c7;color:#92400e;text-align:center;font-size:13px;padding:4px}
+  ]]></b:skin>
+</head>
+<body>
+  <div id='blogger-hidden-shell'>
+    <b:section id='main-hidden' showaddelement='no'>
+      <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog'/>
+    </b:section>
+  </div>
+  <div id='dspk-app'></div>
+  <noscript>DownStatusPK needs JavaScript.</noscript>
+  <script type='text/javascript'>
+  //<![CDATA[
+(function () {
+  "use strict";
+  // ================= SETTINGS: sirf yeh hissa badlein =================
+  var DB = "https://downstatuspk-default-rtdb.asia-southeast1.firebasedatabase.app";
+  var STATUS_URL = "https://raw.githubusercontent.com/AhsanRiaz9/DownStatusPK/data/status.json"; // "" = server check band
+  var LOGO_BASE = "https://cdn.jsdelivr.net/gh/AhsanRiaz9/DownStatusPK@main/logos/"; // GitHub CDN logos
+  var EMAIL = "ahsanriaz.studio@gmail.com";
+  // Jin services ka alag Blogger page ban chuka ho, unki id yahan likhein. Misaal: ["jazzcash","hbl"]
+  var PAGES = [];
+  // ====================================================================
+  // Local preview: file:// ya localhost. Blogger par yeh hamesha false rehta hai.
+  var LOCAL = location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  var CFG = {"services":{"jazz":{"n":"Jazz","g":"mobile","k":"web","c":"Telecom","d":"jazz.com.pk"},"zong":{"n":"Zong 4G","g":"mobile","k":"web","c":"Telecom","d":"zong.com.pk"},"telenor":{"n":"Telenor Pakistan","g":"mobile","k":"web","c":"Telecom","d":"telenor.com.pk"},"ufone":{"n":"Ufone","g":"mobile","k":"web","c":"Telecom","d":"ufone.com"},"ptcl":{"n":"PTCL","g":"isp","k":"web","c":"Telecom","d":"ptcl.com.pk"},"stormfiber":{"n":"StormFiber","g":"isp","k":"web","c":"Telecom","d":"stormfiber.com"},"nayatel":{"n":"Nayatel","g":"isp","k":"web","c":"Telecom","d":"nayatel.com"},"transworld":{"n":"Transworld","g":"isp","k":"web","c":"Telecom","d":"tw1.com"},"sco":{"n":"SCO","g":"mobile","k":"web","c":"Telecom","d":"sco.gov.pk"},"wateen":{"n":"Wateen","g":"isp","k":"web","c":"Telecom","d":"wateen.com"},"jazzcash":{"n":"JazzCash","g":"wallet","k":"app","c":"Wallets & Fintech","d":"jazzcash.com.pk"},"easypaisa":{"n":"Easypaisa","g":"wallet","k":"app","c":"Wallets & Fintech","d":"easypaisa.com.pk"},"nayapay":{"n":"NayaPay","g":"wallet","k":"app","c":"Wallets & Fintech","d":"nayapay.com"},"sadapay":{"n":"SadaPay","g":"wallet","k":"app","c":"Wallets & Fintech","d":"sadapay.pk"},"zindigi":{"n":"Zindigi","g":"wallet","k":"app","c":"Wallets & Fintech","d":"zindigi.pk"},"upaisa":{"n":"UPaisa","g":"wallet","k":"app","c":"Wallets & Fintech","d":"upaisa.com"},"raast":{"n":"State Bank (Raast)","g":"raast","k":"system","c":"Wallets & Fintech","d":"sbp.org.pk"},"payoneer":{"n":"Payoneer","g":"intl","k":"web","c":"Wallets & Fintech","d":"payoneer.com"},"wise":{"n":"Wise","g":"intl","k":"web","c":"Wallets & Fintech","d":"wise.com"},"binance":{"n":"Binance","g":"intl","k":"web","c":"Wallets & Fintech","d":"binance.com"},"meezan":{"n":"Meezan Bank","g":"bank","k":"web","c":"Banking","d":"meezanbank.com"},"hbl":{"n":"HBL","g":"bank","k":"web","c":"Banking","d":"hbl.com"},"ubl":{"n":"UBL Digital","g":"bank","k":"web","c":"Banking","d":"ubldigital.com"},"mcb":{"n":"MCB Bank","g":"bank","k":"web","c":"Banking","d":"mcb.com.pk"},"abl":{"n":"Allied Bank","g":"bank","k":"web","c":"Banking","d":"abl.com"},"alfalah":{"n":"Bank Alfalah","g":"bank","k":"web","c":"Banking","d":"bankalfalah.com"},"askari":{"n":"Askari Bank","g":"bank","k":"web","c":"Banking","d":"askaribank.com"},"faysal":{"n":"Faysal Bank","g":"bank","k":"web","c":"Banking","d":"faysalbank.com"},"bop":{"n":"Bank of Punjab","g":"bank","k":"web","c":"Banking","d":"bop.com.pk"},"nbp":{"n":"National Bank (NBP)","g":"bank","k":"web","c":"Banking","d":"nbp.com.pk"},"habibmetro":{"n":"HabibMetro","g":"bank","k":"web","c":"Banking","d":"habibmetro.com"},"scb":{"n":"Standard Chartered PK","g":"bank","k":"web","c":"Banking","d":"sc.com/pk"},"bankislami":{"n":"BankIslami","g":"bank","k":"web","c":"Banking","d":"bankislami.com.pk"},"dib":{"n":"Dubai Islamic Bank","g":"bank","k":"web","c":"Banking","d":"dibpak.com"},"jsbank":{"n":"JS Bank","g":"bank","k":"web","c":"Banking","d":"jsbl.com"},"soneri":{"n":"Soneri Bank","g":"bank","k":"web","c":"Banking","d":"soneribank.com"},"nadra":{"n":"NADRA Pak Identity","g":"gov","k":"web","c":"Government & Utilities","d":"nadra.gov.pk"},"fbr":{"n":"FBR IRIS","g":"gov","k":"web","c":"Government & Utilities","d":"fbr.gov.pk"},"passport":{"n":"DGIP Passport","g":"gov","k":"web","c":"Government & Utilities","d":"dgip.gov.pk"},"punjabpolice":{"n":"Punjab Police","g":"gov","k":"web","c":"Government & Utilities","d":"punjabpolice.gov.pk"},"mtmis":{"n":"Excise Punjab (MTMIS)","g":"gov","k":"web","c":"Government & Utilities","d":"mtmis.excise.punjab.gov.pk"},"lesco":{"n":"LESCO","g":"power","k":"web","c":"Government & Utilities","d":"lesco.gov.pk"},"kelectric":{"n":"K-Electric","g":"power","k":"web","c":"Government & Utilities","d":"ke.com.pk"},"iesco":{"n":"IESCO","g":"power","k":"web","c":"Government & Utilities","d":"iesco.com.pk"},"mepco":{"n":"MEPCO","g":"power","k":"web","c":"Government & Utilities","d":"mepco.com.pk"},"fesco":{"n":"FESCO","g":"power","k":"web","c":"Government & Utilities","d":"fesco.com.pk"},"sngpl":{"n":"SNGPL","g":"gas","k":"web","c":"Government & Utilities","d":"sngpl.com.pk"},"ssgc":{"n":"SSGC","g":"gas","k":"web","c":"Government & Utilities","d":"ssgc.com.pk"},"bisp":{"n":"BISP 8171 Portal","g":"gov","k":"web","c":"Government & Utilities","d":"bisp.gov.pk"},"pta":{"n":"PTA DIRBS","g":"gov","k":"web","c":"Government & Utilities","d":"pta.gov.pk"},"secp":{"n":"SECP","g":"gov","k":"web","c":"Government & Utilities","d":"secp.gov.pk"},"whatsapp":{"n":"WhatsApp","g":"chat","k":"app","c":"Social & Global Apps","d":"whatsapp.com"},"youtube":{"n":"YouTube","g":"video","k":"web","c":"Social & Global Apps","d":"youtube.com"},"facebook":{"n":"Facebook","g":"social","k":"web","c":"Social & Global Apps","d":"facebook.com"},"instagram":{"n":"Instagram","g":"social","k":"app","c":"Social & Global Apps","d":"instagram.com"},"twitter":{"n":"X (Twitter)","g":"social","k":"web","c":"Social & Global Apps","d":"x.com"},"tiktok":{"n":"TikTok","g":"social","k":"app","c":"Social & Global Apps","d":"tiktok.com"},"snapchat":{"n":"Snapchat","g":"chat","k":"app","c":"Social & Global Apps","d":"snapchat.com"},"telegram":{"n":"Telegram","g":"chat","k":"app","c":"Social & Global Apps","d":"telegram.org"},"chatgpt":{"n":"ChatGPT","g":"ai","k":"web","c":"Social & Global Apps","d":"chatgpt.com"},"gmail":{"n":"Gmail","g":"mail","k":"web","c":"Social & Global Apps","d":"mail.google.com"},"pubg":{"n":"PUBG Mobile","g":"game","k":"game","c":"Social & Global Apps","d":"pubgmobile.com"},"discord":{"n":"Discord","g":"chat","k":"web","c":"Social & Global Apps","d":"discord.com"},"daraz":{"n":"Daraz","g":"shop","k":"web","c":"E-Commerce & Delivery","d":"daraz.pk"},"foodpanda":{"n":"Foodpanda","g":"shop","k":"web","c":"E-Commerce & Delivery","d":"foodpanda.pk"},"indrive":{"n":"inDrive","g":"ride","k":"app","c":"E-Commerce & Delivery","d":"indrive.com"},"yango":{"n":"Yango","g":"ride","k":"app","c":"E-Commerce & Delivery","d":"yango.com"},"careem":{"n":"Careem","g":"ride","k":"app","c":"E-Commerce & Delivery","d":"careem.com"},"bykea":{"n":"Bykea","g":"ride","k":"app","c":"E-Commerce & Delivery","d":"bykea.com"},"olx":{"n":"OLX Pakistan","g":"shop","k":"web","c":"E-Commerce & Delivery","d":"olx.com.pk"},"zameen":{"n":"Zameen.com","g":"shop","k":"web","c":"E-Commerce & Delivery","d":"zameen.com"},"pakwheels":{"n":"PakWheels","g":"shop","k":"web","c":"E-Commerce & Delivery","d":"pakwheels.com"},"priceoye":{"n":"PriceOye","g":"shop","k":"web","c":"E-Commerce & Delivery","d":"priceoye.pk"},"tcs":{"n":"TCS Express","g":"courier","k":"web","c":"E-Commerce & Delivery","d":"tcsexpress.com"},"leopards":{"n":"Leopards Courier","g":"courier","k":"web","c":"E-Commerce & Delivery","d":"leopardscourier.com"},"hec":{"n":"HEC","g":"edu","k":"web","c":"Education & Jobs","d":"hec.gov.pk"},"fpsc":{"n":"FPSC","g":"edu","k":"web","c":"Education & Jobs","d":"fpsc.gov.pk"},"ppsc":{"n":"PPSC","g":"edu","k":"web","c":"Education & Jobs","d":"ppsc.gop.pk"},"nts":{"n":"NTS","g":"edu","k":"web","c":"Education & Jobs","d":"nts.org.pk"},"biselahore":{"n":"BISE Lahore","g":"edu","k":"web","c":"Education & Jobs","d":"biselahore.com"},"fbise":{"n":"FBISE","g":"edu","k":"web","c":"Education & Jobs","d":"fbise.edu.pk"},"aiou":{"n":"AIOU","g":"edu","k":"web","c":"Education & Jobs","d":"aiou.edu.pk"},"vu":{"n":"Virtual University","g":"edu","k":"web","c":"Education & Jobs","d":"vu.edu.pk"},"pu":{"n":"Punjab University","g":"edu","k":"web","c":"Education & Jobs","d":"pu.edu.pk"},"rozee":{"n":"Rozee.pk","g":"jobs","k":"web","c":"Education & Jobs","d":"rozee.pk"},"upwork":{"n":"Upwork","g":"jobs","k":"web","c":"Education & Jobs","d":"upwork.com"},"fiverr":{"n":"Fiverr","g":"jobs","k":"web","c":"Education & Jobs","d":"fiverr.com"},"tamasha":{"n":"Tamasha","g":"video","k":"app","c":"News, Media & Travel","d":"tamashaweb.com"},"tapmad":{"n":"Tapmad","g":"video","k":"web","c":"News, Media & Travel","d":"tapmad.com"},"arynews":{"n":"ARY News","g":"news","k":"web","c":"News, Media & Travel","d":"arynews.tv"},"geonews":{"n":"Geo News","g":"news","k":"web","c":"News, Media & Travel","d":"geo.tv"},"dawn":{"n":"Dawn News","g":"news","k":"web","c":"News, Media & Travel","d":"dawn.com"},"cricinfo":{"n":"ESPNcricinfo","g":"news","k":"web","c":"News, Media & Travel","d":"espncricinfo.com"},"pia":{"n":"PIA","g":"travel","k":"web","c":"News, Media & Travel","d":"piac.com.pk"},"pakrail":{"n":"Pakistan Railways","g":"travel","k":"web","c":"News, Media & Travel","d":"pakrail.gov.pk"},"daewoo":{"n":"Daewoo Express","g":"travel","k":"web","c":"News, Media & Travel","d":"daewoo.com.pk"},"bookme":{"n":"Bookme.pk","g":"travel","k":"web","c":"News, Media & Travel","d":"bookme.pk"},"sastaticket":{"n":"Sastaticket.pk","g":"travel","k":"web","c":"News, Media & Travel","d":"sastaticket.pk"},"netflix":{"n":"Netflix","g":"video","k":"web","c":"News, Media & Travel","d":"netflix.com"},"spotify":{"n":"Spotify","g":"video","k":"web","c":"News, Media & Travel","d":"spotify.com"}},"issues":{"mobile":[["signal","No signal","سگنل نہیں"],["net","Mobile data not working","موبائل ڈیٹا بند"],["slow","Slow internet","سست انٹرنیٹ"],["calls","Calls","کال کا مسئلہ"],["sms","SMS / OTP","ایس ایم ایس / او ٹی پی"],["balance","Balance or package deducted","بیلنس کٹنا"],["app","App","ایپ"],["website","Website","ویب سائٹ"]],"isp":[["nonet","No internet","انٹرنیٹ بند"],["slow","Slow speed","رفتار سست"],["drop","Keeps disconnecting","بار بار منقطع"],["ping","High gaming ping","گیمنگ پنگ زیادہ"],["wifi","Router / Wi-Fi","راؤٹر / وائی فائی"],["bill","Bill / portal","بل / پورٹل"],["website","Website","ویب سائٹ"]],"wallet":[["login","Login","لاگ ان"],["otp","OTP not arriving","او ٹی پی نہیں آ رہا"],["send","Cannot send money","رقم نہیں جا رہی"],["deduct","Deducted but not received","رقم کٹی، پہنچی نہیں"],["bill","Bill / mobile load","بل / لوڈ"],["card","Card payment","کارڈ ادائیگی"],["app","App crashing or slow","ایپ بند یا سست"]],"raast":[["send","Transfer failed","ٹرانسفر ناکام"],["pending","Transfer pending","ٹرانسفر زیرِ التوا"],["deduct","Deducted but not received","رقم کٹی، پہنچی نہیں"],["raastid","Raast ID problem","راست آئی ڈی کا مسئلہ"]],"intl":[["login","Login","لاگ ان"],["otp","Verification code","تصدیقی کوڈ"],["send","Transfer delayed or failed","ٹرانسفر میں تاخیر"],["withdraw","Withdrawal","رقم نکلوانا"],["card","Card","کارڈ"],["verify","Account verification","اکاؤنٹ تصدیق"],["app","App","ایپ"],["website","Website","ویب سائٹ"]],"bank":[["login","Login","لاگ ان"],["otp","OTP not arriving","او ٹی پی نہیں آ رہا"],["send","Fund transfer / Raast","فنڈ ٹرانسفر / راست"],["deduct","Deducted but not received","رقم کٹی، پہنچی نہیں"],["card","Debit / credit card","ڈیبٹ / کریڈٹ کارڈ"],["atm","ATM","اے ٹی ایم"],["app","Mobile app","موبائل ایپ"],["website","Website / internet banking","انٹرنیٹ بینکنگ"]],"power":[["outage","Power outage","بجلی بند"],["bill","Bill not opening","بل نہیں کھل رہا"],["paid","Payment not updated","ادائیگی اپڈیٹ نہیں"],["complaint","Complaint portal or helpline","شکایت پورٹل / ہیلپ لائن"],["website","Website","ویب سائٹ"]],"gas":[["outage","No gas or low pressure","گیس بند یا پریشر کم"],["bill","Bill not opening","بل نہیں کھل رہا"],["paid","Payment not updated","ادائیگی اپڈیٹ نہیں"],["complaint","Complaint or helpline","شکایت / ہیلپ لائن"],["website","Website","ویب سائٹ"]],"gov":[["website","Website not opening","ویب سائٹ نہیں کھل رہی"],["login","Login","لاگ ان"],["otp","OTP / email code","او ٹی پی / ای میل کوڈ"],["form","Form not submitting","فارم جمع نہیں ہو رہا"],["pay","Fee / challan payment","فیس / چالان"],["verify","Record / verification","ریکارڈ / تصدیق"],["slow","Very slow","بہت سست"],["app","App","ایپ"]],"edu":[["website","Website not opening","ویب سائٹ نہیں کھل رہی"],["result","Result","نتیجہ"],["admission","Admission / form","داخلہ / فارم"],["slip","Roll number slip","رول نمبر سلپ"],["login","Login / LMS","لاگ ان"],["pay","Fee payment","فیس ادائیگی"]],"jobs":[["website","Website","ویب سائٹ"],["login","Login","لاگ ان"],["apply","Apply / proposal","درخواست"],["msg","Messages","پیغامات"],["pay","Payment / withdrawal","ادائیگی"],["app","App","ایپ"]],"chat":[["msg","Messages not sending","پیغام نہیں جا رہے"],["media","Photos or videos","تصویر / ویڈیو"],["calls","Calls","کال کا مسئلہ"],["login","Login","لاگ ان"],["otp","Verification code","تصدیقی کوڈ"],["app","App crashing or slow","ایپ بند یا سست"]],"social":[["feed","Feed not loading","فیڈ لوڈ نہیں"],["video","Video not playing","ویڈیو نہیں چل رہی"],["upload","Posting / upload","پوسٹ / اپلوڈ"],["msg","Messages","پیغامات"],["login","Login","لاگ ان"],["app","App","ایپ"],["website","Website","ویب سائٹ"]],"video":[["play","Video not playing","ویڈیو نہیں چل رہی"],["buffer","Buffering","بفرنگ"],["live","Live stream","لائیو سٹریم"],["login","Login","لاگ ان"],["pay","Subscription / payment","سبسکرپشن"],["app","App","ایپ"],["website","Website","ویب سائٹ"]],"ai":[["reply","No response","جواب نہیں آ رہا"],["login","Login","لاگ ان"],["upload","File upload","فائل اپلوڈ"],["pay","Subscription","سبسکرپشن"],["app","App","ایپ"],["website","Website","ویب سائٹ"]],"mail":[["send","Cannot send email","ای میل نہیں جا رہی"],["receive","Not receiving email","ای میل نہیں آ رہی"],["login","Login","لاگ ان"],["attach","Attachment","اٹیچمنٹ"],["app","App","ایپ"],["website","Website","ویب سائٹ"]],"game":[["server","Cannot connect to server","سرور سے رابطہ نہیں"],["ping","Lag / high ping","لیگ / زیادہ پنگ"],["login","Login","لاگ ان"],["match","Matchmaking","میچ میکنگ"],["pay","Purchase (UC)","خریداری"],["app","Game crash","گیم بند ہونا"]],"shop":[["app","App","ایپ"],["website","Website","ویب سائٹ"],["order","Cannot order","آرڈر نہیں ہو رہا"],["pay","Payment","ادائیگی"],["track","Tracking","ٹریکنگ"],["delivery","Delivery","ڈیلیوری"],["refund","Refund","رقم واپسی"]],"ride":[["booking","Cannot book","بکنگ نہیں ہو رہی"],["driver","No driver found","ڈرائیور نہیں مل رہا"],["map","Map / location","نقشہ / لوکیشن"],["pay","Payment / wallet","ادائیگی / والٹ"],["otp","OTP / login","او ٹی پی / لاگ ان"],["app","App","ایپ"]],"courier":[["track","Tracking","ٹریکنگ"],["delay","Delivery delayed","ڈیلیوری میں تاخیر"],["booking","Booking","بکنگ"],["complaint","Complaint or helpline","شکایت / ہیلپ لائن"],["website","Website","ویب سائٹ"]],"news":[["website","Website","ویب سائٹ"],["live","Live stream","لائیو سٹریم"],["video","Video","ویڈیو"],["app","App","ایپ"],["slow","Very slow","بہت سست"]],"travel":[["book","Booking","بکنگ"],["pay","Payment","ادائیگی"],["ticket","Ticket not received","ٹکٹ نہیں ملا"],["schedule","Timing / schedule","اوقات"],["app","App","ایپ"],["website","Website","ویب سائٹ"]]}};
+  var DAY = 86400000, HOUR = 3600000, BUCKETS = 96, WAIT = 15 * 60000;
+  var ready = DB.indexOf("YOUR-PROJECT") < 0;
+  var statusReady = STATUS_URL !== "" && STATUS_URL.indexOf("USERNAME") < 0;
+  var logoReady = LOGO_BASE !== "" && LOGO_BASE.indexOf("USERNAME") < 0;
+
+  function store(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {}
+    return null;
+  }
+  var lang = store("dspk_lang") === "ur" ? "ur" : "en";
+  var theme = store("dspk_theme") === "dark" ? "dark" : "light";
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
+  document.documentElement.setAttribute("data-theme", theme);
+
+  var T = {
+    home: ["Home", "ہوم"], about: ["About", "ہمارے بارے میں"], contact: ["Contact", "رابطہ"],
+    privacy: ["Privacy Policy", "پرائیویسی پالیسی"], disclaimer: ["Disclaimer", "اعلانِ دستبرداری"],
+    terms: ["Terms of Service", "شرائط و ضوابط"], how: ["How It Works", "یہ کیسے کام کرتا ہے"],
+    pill: ["Outage reports from users across Pakistan", "پاکستان بھر کے صارفین کی رپورٹس"],
+    h1: ["Is it down in Pakistan?", "کیا سروس پاکستان میں بند ہے؟"],
+    sub: ["Check banks, wallets, internet, electricity, government portals and apps, and report problems you are facing.", "بینک، والٹ، انٹرنیٹ، بجلی، سرکاری پورٹل اور ایپس کی صورتحال دیکھیں اور اپنا مسئلہ رپورٹ کریں۔"],
+    search: ["Search a service, e.g. JazzCash", "سروس تلاش کریں"], all: ["All", "سب"],
+    services: ["Services", "سروسز"], r24: ["Reports (24h)", "رپورٹس (24 گھنٹے)"],
+    webdown: ["Websites not opening", "بند ویب سائٹس"], checked: ["Last checked", "آخری چیک"],
+    most: ["Most reported in the last 24 hours", "پچھلے 24 گھنٹوں میں سب سے زیادہ رپورٹس"],
+    explore: ["All services", "تمام سروسز"], nomatch: ["No service found.", "کوئی سروس نہیں ملی۔"],
+    up: ["Opening", "کھل رہی ہے"], slow: ["Slow", "سست"], down: ["Not opening", "نہیں کھل رہی"], unknown: ["Not checked", "چیک نہیں ہوا"],
+    isdown: ["Is {n} down right now?", "کیا {n} اس وقت بند ہے؟"],
+    report: ["Report a problem", "مسئلہ رپورٹ کریں"], pick: ["Select what is not working", "جو کام نہیں کر رہا وہ چنیں"],
+    fine: ["Working fine for me", "میرے لیے ٹھیک چل رہا ہے"], other: ["Other (write it)", "کچھ اور (خود لکھیں)"],
+    ph: ["Describe the problem. No phone or account numbers.", "مسئلہ لکھیں۔ فون یا اکاؤنٹ نمبر نہ لکھیں۔"], send: ["Send", "بھیجیں"],
+    thanks: ["Thank you. Your report was received.", "شکریہ، آپ کی رپورٹ مل گئی۔"],
+    wait: ["You already reported. Try again in 15 minutes.", "آپ رپورٹ کر چکے ہیں۔ 15 منٹ بعد دوبارہ کوشش کریں۔"],
+    fail: ["Could not send. Please try again.", "رپورٹ نہیں گئی۔ دوبارہ کوشش کریں۔"],
+    short: ["Please write a little more.", "تھوڑا مزید لکھیں۔"],
+    setup: ["User reports are not set up yet.", "رپورٹنگ ابھی شروع نہیں ہوئی۔"],
+    noload: ["Reports could not be loaded.", "رپورٹس لوڈ نہیں ہو سکیں۔"],
+    ratio: ["Up vs Down: last 24 hours", "پچھلے 24 گھنٹے: ٹھیک بمقابلہ مسئلہ"],
+    upw: ["Working", "ٹھیک"], downw: ["Problem", "مسئلہ"], novote: ["No votes yet.", "ابھی کوئی ووٹ نہیں۔"],
+    graph: ["Problem reports: last 24 hours", "پچھلے 24 گھنٹوں کی شکایات"],
+    alert: ["Users are reporting problems right now.", "صارفین اس وقت مسئلہ رپورٹ کر رہے ہیں۔"],
+    top: ["Top problems", "عام ترین مسائل"], notes: ["Latest user comments", "صارفین کے تازہ تبصرے"], none: ["Nothing yet", "ابھی کچھ نہیں"],
+    server: ["Website check", "ویب سائٹ چیک"], apponly: ["This checks the website only. The app can still have problems.", "یہ صرف ویب سائٹ کا چیک ہے۔ ایپ میں مسئلہ ہو سکتا ہے۔"],
+    uptime: ["24h uptime", "24 گھنٹے اپ ٹائم"], views: ["Page views (24h)", "صفحہ ویوز (24 گھنٹے)"],
+    open: ["Open official website", "آفیشل ویب سائٹ کھولیں"], share: ["Share", "شیئر کریں"],
+    faq: ["Common questions", "عام سوالات"],
+    q1: ["It is not working for me only. What should I do?", "صرف میرے پاس نہیں چل رہا، کیا کروں؟"],
+    a1: ["Restart the app or browser, switch between mobile data and Wi-Fi, update the app and try again.", "ایپ یا براؤزر دوبارہ کھولیں، موبائل ڈیٹا اور وائی فائی بدل کر دیکھیں اور ایپ اپڈیٹ کریں۔"],
+    q2: ["Money was deducted but not received?", "رقم کٹ گئی مگر پہنچی نہیں؟"],
+    a2: ["Save the transaction ID and contact the official helpline of your bank or wallet. Never share your PIN or OTP.", "ٹرانزیکشن آئی ڈی محفوظ کریں اور بینک یا والٹ کی آفیشل ہیلپ لائن سے رابطہ کریں۔ پن یا او ٹی پی کسی کو نہ بتائیں۔"],
+    q3: ["Is this an official page?", "کیا یہ آفیشل صفحہ ہے؟"],
+    a3: ["No. DownStatusPK is independent and is not linked to any listed company.", "نہیں۔ DownStatusPK آزاد ویب سائٹ ہے اور کسی کمپنی سے منسلک نہیں۔"],
+    indep: ["DownStatusPK is independent and is not linked to any listed company.", "DownStatusPK آزاد ویب سائٹ ہے اور کسی کمپنی سے منسلک نہیں۔"],
+    reports: ["reports", "رپورٹس"],
+    name: ["Your name", "آپ کا نام"], mail: ["Your email", "آپ کا ای میل"], msg: ["Message", "پیغام"], sent: ["Message sent.", "پیغام بھیج دیا گیا۔"]
+  };
+  function t(k) { return T[k][lang === "ur" ? 1 : 0]; }
+  var CATS = { "Telecom": "ٹیلی کام", "Wallets & Fintech": "والٹ اور فن ٹیک", "Banking": "بینک", "Government & Utilities": "سرکاری اور یوٹیلیٹی", "Social & Global Apps": "سوشل ایپس", "E-Commerce & Delivery": "شاپنگ اور ڈیلیوری", "Education & Jobs": "تعلیم اور نوکریاں", "News, Media & Travel": "خبریں اور سفر" };
+  function cat(c) { return lang === "ur" ? CATS[c] : c; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  function fill(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
+  function on(id, ev, fn) { var el = document.getElementById(id); if (el) el["on" + ev] = fn; }
+  function time(ms) { return new Date(ms).toLocaleTimeString("en-PK", { hour: "numeric", minute: "2-digit" }); }
+  // Demo data: sirf local par, jab tak Firebase ka link nahi dala
+  var DEMO = LOCAL && !ready, demo = null;
+  function demoData() {
+    if (demo) return demo;
+    demo = {};
+    var now = Date.now(), types = ["login", "otp", "login", "working"];
+    for (var i = 0; i < 60; i++) demo["d" + i] = { t: now - ((i * 37) % 1430) * 60000, i: types[i % 4], s: ["jazzcash", "hbl", "jazzcash", "ptcl", "whatsapp"][i % 5] };
+    return demo;
+  }
+  if (DEMO) ready = true;
+  function getJSON(u) {
+    if (DEMO && u.indexOf(DB) === 0) {
+      if (u.indexOf("/views/") >= 0) return Promise.resolve({ a: 12, b: 30 });
+      var m = u.match(/\/reports\/([a-z0-9]+)\.json/), d = demoData(), out = {};
+      Object.keys(d).forEach(function (k) { if (!m || d[k].s === m[1]) out[k] = d[k]; });
+      return Promise.resolve(out);
+    }
+    return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  function values(o) { return Object.keys(o || {}).map(function (k) { return o[k]; }); }
+
+  var SVC = CFG.services;
+  function url(p) { return LOCAL ? location.pathname + (p ? "?page=" + p : "") : (p ? "/p/" + p + ".html" : "/"); }
+  function href(id) {
+    if (LOCAL) return location.pathname + "?s=" + id;
+    return PAGES.indexOf(id) >= 0 ? "/p/" + id + "-down.html" : "/?s=" + id;
+  }
+  function icon(id, s) {
+    var fb = "https://www.google.com/s2/favicons?sz=64&amp;domain=" + s.d;
+    var src = LOCAL ? "logos/" + id + ".png" : (logoReady ? LOGO_BASE + id + ".png" : fb);
+    return '<span class="ico"><img src="' + src + '" alt="" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=\'' + fb + '\';}else{this.parentNode.textContent=\'' + s.n.charAt(0) + '\';}"/></span>';
+  }
+  var statusData = null;
+  function loadStatus() {
+    if (!statusReady && DEMO) {
+      var list = Object.keys(SVC).map(function (id) {
+        return { id: id, status: id === "zong" ? "down" : id === "ptcl" ? "slow" : "up", uptime24h: 99.3, history: new Array(140).join("u") + "sduuu" };
+      });
+      statusData = {}; list.forEach(function (x) { statusData[x.id] = x; });
+      return Promise.resolve({ updated: Math.floor(Date.now() / 1000), sites: list });
+    }
+    if (!statusReady) return Promise.resolve(null);
+    return getJSON(STATUS_URL + "?v=" + Math.floor(Date.now() / 300000)).then(function (d) {
+      statusData = {}; d.sites.forEach(function (x) { statusData[x.id] = x; });
+      return d;
+    }).catch(function () { return null; });
+  }
+  function badge(id) {
+    var x = statusData && statusData[id], k = SVC[id].k;
+    var s = x && k !== "game" && k !== "system" ? x.status : "unknown";
+    return '<span class="badge ' + s + '">' + t(s) + "</span>";
+  }
+
+  function shell(body) {
+    var l = function (h, k) { return '<a href="' + h + '">' + t(k) + "</a>"; };
+    fill("dspk-app",
+      '<div class="top"><div class="wrap" id="ticker"><span>DownStatusPK</span></div></div>' +
+      '<header><div class="wrap"><a class="logo" href="' + url() + '"><i>&#10003;</i><span>DownStatusPK</span></a><nav>' +
+      l(url(), "home") + l(url() + "?c=1", "services") + l(url("about-us"), "about") + l(url("contact-us"), "contact") +
+      '</nav><button id="b-theme" type="button" aria-label="Dark mode">' + (theme === "dark" ? "&#9728;" : "&#9790;") + '</button>' +
+      '<button id="b-lang" type="button">' + (lang === "ur" ? "EN" : "اردو") + "</button></div></header>" +
+      (DEMO ? '<div class="demo">Local preview: demo data</div>' : "") +
+      "<main>" + body + "</main>" +
+      '<footer><div class="wrap"><p>' + l(url("about-us"), "about") + l(url("how-it-works"), "how") + l(url("contact-us"), "contact") + l(url("privacy-policy"), "privacy") + l(url("terms"), "terms") + l(url("disclaimer"), "disclaimer") +
+      "</p><p>" + t("indep") + "</p></div></footer>" +
+      '<button class="share" id="b-share" type="button">&#128228; ' + t("share") + "</button>");
+    on("b-theme", "click", function () { store("dspk_theme", theme === "dark" ? "light" : "dark"); location.reload(); });
+    on("b-lang", "click", function () { store("dspk_lang", lang === "ur" ? "en" : "ur"); location.reload(); });
+    on("b-share", "click", function () {
+      if (navigator.share) navigator.share({ title: document.title, url: location.href }).catch(function () {});
+      else window.open("https://wa.me/?text=" + encodeURIComponent(document.title + " " + location.href), "_blank", "noopener");
+    });
+  }
+
+  function meta(title, desc) {
+    document.title = title;
+    var m = document.querySelector('meta[name="description"]');
+    if (!m) { m = document.createElement("meta"); m.name = "description"; document.head.appendChild(m); }
+    m.content = desc;
+  }
+
+  function home(scroll) {
+    meta("DownStatusPK: Is it down in Pakistan?", "User outage reports and website status for Pakistani banks, wallets, internet, utilities and apps.");
+    var ids = Object.keys(SVC), chosen = "", query = "";
+    var stat = function (label, id, v) { return '<div class="card"><small>' + label + '</small><strong id="' + id + '">' + v + "</strong></div>"; };
+    var cats = [""].concat(Object.keys(CATS));
+    shell('<section class="hero"><div class="wrap"><span class="pill">' + t("pill") + "</span><h1>" + t("h1") + "</h1><p>" + t("sub") + '</p><input class="search" id="q" type="search" placeholder="' + t("search") + '" aria-label="' + t("search") + '"/></div></section>' +
+      '<div class="wrap"><div class="stats">' + stat(t("services"), "s1", ids.length) + stat(t("r24"), "s2", "-") + stat(t("webdown"), "s3", "-") + stat(t("checked"), "s4", "-") + "</div>" +
+      "<h2>" + t("most") + '</h2><div class="grid" id="most"><p class="mu">' + (ready ? t("none") : t("setup")) + "</p></div>" +
+      '<h2 id="all">' + t("explore") + '</h2><div class="chips" id="chips">' + cats.map(function (c) { return '<button type="button" data-c="' + esc(c) + '"' + (c === "" ? ' class="on"' : "") + ">" + (c === "" ? t("all") : cat(c)) + "</button>"; }).join("") + '</div><div class="grid" id="list"></div></div>');
+    function card(id, extra) {
+      var s = SVC[id];
+      return '<a class="card svc" href="' + href(id) + '">' + icon(id, s) + "<div><b>" + esc(s.n) + "</b><small>" + (extra || cat(s.c)) + "</small></div>" + badge(id) + "</a>";
+    }
+    function list() {
+      var out = ids.filter(function (id) { return (!chosen || SVC[id].c === chosen) && SVC[id].n.toLowerCase().indexOf(query) >= 0; });
+      fill("list", out.length ? out.map(function (id) { return card(id); }).join("") : "<p>" + t("nomatch") + "</p>");
+    }
+    on("q", "input", function (e) { query = e.target.value.trim().toLowerCase(); list(); if (query) document.getElementById("all").scrollIntoView(); });
+    on("chips", "click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      chosen = b.getAttribute("data-c");
+      Array.prototype.forEach.call(this.children, function (x) { x.className = x === b ? "on" : ""; });
+      list();
+    });
+    list();
+    if (scroll) document.getElementById("all").scrollIntoView();
+    var recent = [];
+    function most() {
+      var by = {};
+      recent.forEach(function (r) { if (r.i !== "working" && SVC.hasOwnProperty(r.s)) by[r.s] = (by[r.s] || 0) + 1; });
+      var top = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }).slice(0, 6);
+      fill("s2", recent.filter(function (r) { return r.i !== "working"; }).length);
+      if (top.length) {
+        fill("most", top.map(function (id) { return card(id, by[id] + " " + t("reports")); }).join(""));
+        fill("ticker", "<b>" + t("most") + ":</b>" + top.map(function (id) { return "<span>" + esc(SVC[id].n) + " <b>" + by[id] + "</b></span>"; }).join(""));
+      }
+    }
+    loadStatus().then(function (d) {
+      if (!d) return;
+      fill("s3", d.sites.filter(function (x) { return x.status === "down" && SVC.hasOwnProperty(x.id) && SVC[x.id].k !== "game" && SVC[x.id].k !== "system"; }).length);
+      fill("s4", time(d.updated * 1000));
+      list(); most();
+    });
+    if (ready) getJSON(DB + '/recent.json?orderBy="t"&startAt=' + (Date.now() - DAY)).then(function (d) { recent = values(d); most(); }).catch(function () { fill("most", "<p>" + t("noload") + "</p>"); });
+  }
+
+  function service(id) {
+    var s = SVC[id], name = esc(s.n), key = "dspk_v_" + id;
+    var issues = CFG.issues[s.g].concat([["other", t("other"), t("other")], ["working", t("fine"), t("fine")]]);
+    var labels = {};
+    issues.forEach(function (x) { labels[x[0]] = esc(x[lang === "ur" ? 2 : 1]); });
+    meta("Is " + s.n + " down right now? | DownStatusPK", "Check " + s.n + " problems in Pakistan: user reports for the last 24 hours, up vs down votes and website status.");
+    var server = s.k !== "game" && s.k !== "system";
+    var box = function (title, inner) { return '<div class="card"><h3>' + title + "</h3>" + inner + "</div>"; };
+    var faq = [1, 2, 3].map(function (n) { return "<details><summary>" + t("q" + n) + "</summary><p>" + t("a" + n) + "</p></details>"; }).join("");
+    shell('<section class="hero"><div class="wrap"><span class="pill">' + cat(s.c) + "</span><h1>" + t("isdown").replace("{n}", name) + "</h1><p>" + (server ? '<span id="sv">' + badge(id) + "</span> " : "") + '<a href="https://' + s.d + '" target="_blank" rel="noopener nofollow"><u>' + t("open") + "</u></a></p></div></section>" +
+      '<div class="wrap"><div id="warn"></div><div class="cols"><div>' +
+      box(t("report"), '<p class="mu">' + t("pick") + '</p><div class="btns" id="btns">' + issues.map(function (x) { return '<button type="button" data-i="' + x[0] + '"' + (x[0] === "working" ? ' class="on"' : "") + (ready ? "" : " disabled") + ">" + labels[x[0]] + "</button>"; }).join("") +
+        '</div><form class="other" id="other" hidden="hidden"><input id="note" maxlength="100" placeholder="' + t("ph") + '" aria-label="' + t("ph") + '"/><button type="submit">' + t("send") + '</button></form><p id="msg" role="status">' + (ready ? "" : t("setup")) + "</p>") +
+      box(t("ratio"), '<div class="bar"><span id="p-up"></span><span id="p-down"></span></div><p id="ratio">' + t("novote") + "</p>") +
+      box(t("graph"), '<svg class="graph" id="graph" viewBox="0 0 600 180" role="img" aria-label="' + t("graph") + '"></svg><div class="axis" id="axis"></div>') +
+      box(t("faq"), faq) + "</div><div>" +
+      (server ? box(t("server"), '<div class="hist" id="hist"></div><p id="upt" class="mu">' + t("unknown") + "</p>" + (s.k === "app" ? '<p class="mu">' + t("apponly") + "</p>" : "")) : "") +
+      box(t("top"), '<ul id="top"><li>' + t("none") + "</li></ul>") +
+      box(t("notes"), '<ul id="notes"><li>' + t("none") + "</li></ul>") +
+      box(t("views"), '<strong id="views">-</strong>') + "</div></div></div>");
+
+    function draw(counts, from) {
+      var max = Math.max(5, Math.max.apply(null, counts));
+      var p = counts.map(function (c, i) { return (i * 600 / (BUCKETS - 1)).toFixed(1) + "," + (170 - c * 155 / max).toFixed(1); }).join(" ");
+      fill("graph", '<polygon points="0,170 ' + p + ' 600,170" fill="#10b981" opacity=".18"></polygon><polyline points="' + p + '" fill="none" stroke="#10b981" stroke-width="2"></polyline>');
+      var a = ""; for (var h = 0; h <= 24; h += 6) a += "<span>" + new Date(from + h * HOUR).toLocaleTimeString("en-PK", { hour: "numeric" }) + "</span>";
+      fill("axis", a);
+    }
+    function render(data) {
+      var from = Date.now() - DAY, counts = [], i, fine = 0, total = 0, last = 0, by = {}, all = values(data);
+      for (i = 0; i < BUCKETS; i++) counts.push(0);
+      all.forEach(function (r) {
+        if (r.i === "working") { fine++; return; }
+        total++; by[r.i] = (by[r.i] || 0) + 1;
+        counts[Math.max(0, Math.min(BUCKETS - 1, Math.floor((r.t - from) / (DAY / BUCKETS))))]++;
+        if (Date.now() - r.t < 30 * 60000) last++;
+      });
+      var votes = fine + total, up = votes ? Math.round(fine * 100 / votes) : 0;
+      document.getElementById("p-up").style.width = up + "%";
+      document.getElementById("p-down").style.width = (votes ? 100 - up : 0) + "%";
+      fill("ratio", votes ? t("upw") + " " + up + "% (" + fine + ") &#183; " + t("downw") + " " + (100 - up) + "% (" + total + ")" : t("novote"));
+      fill("warn", last >= 10 ? '<p class="alert">' + t("alert") + "</p>" : "");
+      var top = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }).slice(0, 5);
+      var none = "<li>" + t("none") + "</li>";
+      fill("top", top.map(function (k) { return "<li>" + (labels[k] || esc(k)) + ": " + Math.round(by[k] * 100 / total) + "%</li>"; }).join("") || none);
+      fill("notes", all.filter(function (r) { return r.n; }).sort(function (a, b) { return b.t - a.t; }).slice(0, 5).map(function (r) { return "<li>" + esc(r.n) + ' <small class="mu">' + time(r.t) + "</small></li>"; }).join("") || none);
+      draw(counts, from);
+    }
+    function load() {
+      if (!ready) { render(null); return; }
+      getJSON(DB + "/reports/" + id + '.json?orderBy="t"&startAt=' + (Date.now() - DAY)).then(render).catch(function () { fill("ratio", t("noload")); });
+    }
+    function post(path, body) {
+      if (DEMO) {
+        if (path.indexOf("/reports/") === 0) demoData()["n" + Date.now()] = { t: Date.now(), i: body.i, n: body.n, s: id };
+        return Promise.resolve();
+      }
+      return fetch(DB + path, { method: "POST", body: JSON.stringify(body) }).then(function (r) { if (!r.ok) throw new Error(r.status); }); }
+    var busy = false;
+    function send(issue, note) {
+      if (busy) return;
+      if (Date.now() - Number(store(key) || 0) < WAIT) { fill("msg", t("wait")); return; }
+      busy = true;
+      var body = { t: { ".sv": "timestamp" }, i: issue };
+      if (note) body.n = note;
+      post("/reports/" + id + ".json", body).then(function () {
+        store(key, String(Date.now()));
+        fill("msg", t("thanks"));
+        document.getElementById("note").value = "";
+        document.getElementById("other").hidden = true;
+        post("/recent.json", { t: { ".sv": "timestamp" }, i: issue, s: id }).catch(function () {});
+        load();
+      }).catch(function () { fill("msg", t("fail")); }).then(function () { busy = false; });
+    }
+    on("btns", "click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var i = b.getAttribute("data-i");
+      if (i === "other") { document.getElementById("other").hidden = false; document.getElementById("note").focus(); } else send(i);
+    });
+    on("other", "submit", function (e) {
+      e.preventDefault();
+      var n = document.getElementById("note").value.trim();
+      if (n.length < 3) fill("msg", t("short")); else send("other", n);
+    });
+    load();
+    if (ready) setInterval(function () { if (!document.hidden) load(); }, 120000);
+
+    loadStatus().then(function (d) {
+      var x = statusData && statusData[id];
+      if (!server || !x) return;
+      fill("sv", badge(id));
+      fill("hist", x.history.split("").map(function (c) { return '<i class="' + c + '"></i>'; }).join(""));
+      fill("upt", (x.uptime24h === null ? t("unknown") : t("uptime") + ": " + x.uptime24h + "%") + " &#183; " + t("checked") + " " + time(d.updated * 1000));
+    });
+
+    if (ready) {
+      var hour = Math.floor(Date.now() / HOUR), seen = "dspk_s_" + id;
+      var count = function () {
+        getJSON(DB + "/views/" + id + '.json?orderBy="$key"&startAt="' + (hour - 23) + '"').then(function (v) {
+          fill("views", values(v).reduce(function (a, b) { return a + b; }, 0));
+        }).catch(function () {});
+      };
+      if (!DEMO && Date.now() - Number(store(seen) || 0) > HOUR) {
+        store(seen, String(Date.now()));
+        fetch(DB + "/views/" + id + "/" + hour + ".json", { method: "PUT", body: JSON.stringify({ ".sv": { increment: 1 } }) }).then(count, count);
+      } else count();
+    }
+  }
+
+  var STATIC = {
+    about: ["<p>DownStatusPK is an independent website that shows whether people in Pakistan are facing problems with banks, wallets, internet providers, utilities, government portals and apps.</p><p>Information comes from two places: reports sent by visitors, and an automatic check of whether each service's website opens. Neither one is an official confirmation of an outage.</p>",
+      "<p>DownStatusPK ایک آزاد ویب سائٹ ہے جو بتاتی ہے کہ پاکستان میں لوگوں کو کن سروسز میں مسئلہ آ رہا ہے۔</p><p>معلومات صارفین کی رپورٹس اور ویب سائٹ کے خودکار چیک سے آتی ہیں۔ یہ سرکاری تصدیق نہیں ہیں۔</p>"],
+    privacy: ["<p><b>What we collect:</b> when you vote or report, we store the service, the issue type, the time and any text you write. Your text is shown publicly, so do not include personal details. We also count page views.</p><p><b>Browser storage:</b> your language, theme and last report time are saved in your browser.</p><p><b>Third parties:</b> the site uses Google Blogger, Firebase, GitHub, jsDelivr CDN (logos), Google Fonts, Google favicons (fallback) and FormSubmit (contact form). These services may receive your IP address.</p><p><b>Advertising:</b> advertising partners such as Google may use cookies to show ads. You can control ad personalisation in your Google Ads Settings.</p><p><b>Data removal:</b> if you accidentally shared personal information in a public note, contact us using the Contact page and we will review and remove it.</p>",
+      "<p><b>ہم کیا محفوظ کرتے ہیں:</b> ووٹ یا رپورٹ دینے پر سروس، مسئلے کی قسم، وقت اور آپ کا لکھا ہوا متن محفوظ ہوتا ہے۔ یہ متن سب کو نظر آتا ہے، اس لیے ذاتی معلومات نہ لکھیں۔ ہم صفحہ ویوز بھی گنتے ہیں۔</p><p><b>براؤزر اسٹوریج:</b> زبان، تھیم اور آخری رپورٹ کا وقت آپ کے براؤزر میں محفوظ ہوتا ہے۔</p><p><b>تھرڈ پارٹی سروسز:</b> یہ سائٹ Google Blogger، Firebase، GitHub، jsDelivr CDN (لوگو)، Google Fonts، Google favicons اور FormSubmit استعمال کرتی ہے۔ گوگل اور اشتہاری شراکت دار کوکیز استعمال کر سکتے ہیں۔</p><p><b>ڈیٹا ہٹانا:</b> اگر غلطی سے ذاتی معلومات لکھ دی ہیں تو رابطہ صفحہ کے ذریعے بتائیں۔</p>"],
+    disclaimer: ["<p>DownStatusPK is not affiliated with, endorsed by or operated by any company or government body listed here. Names and logos belong to their owners.</p><p>Reports come from visitors and may be wrong. Always confirm with the official helpline before acting.</p>",
+      "<p>DownStatusPK کا یہاں درج کسی کمپنی یا سرکاری ادارے سے کوئی تعلق نہیں۔ نام اور لوگو ان کے مالکان کے ہیں۔</p><p>رپورٹس غلط ہو سکتی ہیں۔ آفیشل ہیلپ لائن سے تصدیق کریں۔</p>"],
+    terms: ["<p><b>Acceptance of terms:</b> by using DownStatusPK you agree to these terms. If you do not agree, please stop using the site.</p><p><b>Acceptable use:</b> submit honest outage reports only. Do not send spam, false reports, abusive language, advertising links or personal/financial information such as phone numbers, CNIC, PINs or OTPs.</p><p><b>No warranty:</b> status indicators and user reports are provided as-is for general information only. We do not guarantee accuracy, completeness or uninterrupted availability.</p><p><b>Liability:</b> DownStatusPK is not liable for any loss, delayed payment or decision made based on information shown on this website. Always verify with your bank, wallet or service provider's official helpline.</p><p><b>Changes:</b> we may update these terms at any time by posting the revised version on this page.</p>",
+      "<p><b>شرائط کی منظوری:</b> DownStatusPK استعمال کر کے آپ ان شرائط سے متفق ہوتے ہیں۔</p><p><b>درست استعمال:</b> صرف سچی اور حقیقی رپورٹس بھیجیں۔ سپیم، جھوٹی رپورٹس، نامناسب زبان، اشتہارات یا ذاتی/مالی معلومات (فون نمبر، شناختی کارڈ، پن یا او ٹی پی) ہرگز نہ لکھیں۔</p><p><b>کوئی گارنٹی نہیں:</b> اسٹیٹس اور صارفین کی رپورٹس صرف عام معلومات کے لیے ہیں۔ ان کی درستگی یا مکمل دستیابی کی کوئی ضمانت نہیں دی جاتی۔</p><p><b>ذمہ داری:</b> کسی مالی نقصان یا فیصلے کا ذمہ دار DownStatusPK نہیں ہوگا۔ ہمیشہ آفیشل ہیلپ لائن سے تصدیق کریں۔</p>"],
+    how: ["<p><b>1. User reports (last 24 hours):</b> visitors can report a specific problem (for example OTP, transfer, slow internet or outage) or vote \"Working fine\". Each browser can submit one report per service every 15 minutes to reduce spam.</p><p><b>2. Automatic website check:</b> approximately every 10 minutes, an automated checker tests whether each listed service's main website responds. It reports Opening, Slow, Not opening or Not checked.</p><p><b>3. Website vs. mobile app:</b> the automated check only tests the public website. A mobile app, ATM network, OTP SMS gateway or payment system can have problems even when the website opens normally.</p><p><b>4. Why reports matter:</b> early on, user reports may be low. Sharing a service page with friends or colleagues during an outage helps everyone see the real picture faster.</p>",
+      "<p><b>1. صارفین کی رپورٹس (پچھلے 24 گھنٹے):</b> صارفین اپنا مسئلہ (مثلاً او ٹی پی، ٹرانسفر، سست انٹرنیٹ یا بندش) رپورٹ کر سکتے ہیں یا \"ٹھیک چل رہا ہے\" ووٹ دے سکتے ہیں۔ سپیم روکنے کے لیے ایک براؤزر ہر 15 منٹ بعد ایک رپورٹ بھیج سکتا ہے۔</p><p><b>2. ویب سائٹ کا خودکار چیک:</b> تقریباً ہر 10 منٹ بعد خودکار سسٹم چیک کرتا ہے کہ سروس کی ویب سائٹ کھل رہی ہے یا نہیں۔</p><p><b>3. ویب سائٹ بمقابلہ ایپ:</b> خودکار چیک صرف ویب سائٹ کا ہوتا ہے۔ ویب سائٹ کھلنے کے باوجود موبائل ایپ، اے ٹی ایم، او ٹی پی یا ادائیگی نظام میں مسئلہ ہو سکتا ہے۔</p><p><b>4. رپورٹس کی اہمیت:</b> کسی بندش کے وقت صفحہ شیئر کرنے سے سب کو جلدی درست صورتحال معلوم ہو جاتی ہے۔</p>"]
+  };
+  function page(p) {
+    meta(T[p][0] + " | DownStatusPK", T[p][0] + " of DownStatusPK.");
+    var body = p === "contact"
+      ? '<form id="cf"><input name="name" required="required" placeholder="' + t("name") + '"/><input name="email" type="email" required="required" placeholder="' + t("mail") + '"/><textarea name="message" rows="5" required="required" placeholder="' + t("msg") + '"></textarea><button type="submit" class="on">' + t("send") + '</button></form><p id="cm" role="status"></p>'
+      : STATIC[p][lang === "ur" ? 1 : 0];
+    shell('<div class="wrap"><div class="card page"><h1>' + t(p) + "</h1>" + body + "</div></div>");
+    on("cf", "submit", function (e) {
+      e.preventDefault();
+      var f = e.target, data = { _subject: "DownStatusPK contact" };
+      new FormData(f).forEach(function (v, k) { data[k] = v; });
+      fetch("https://formsubmit.co/ajax/" + EMAIL, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
+        .then(function (r) { if (!r.ok) throw new Error(); fill("cm", t("sent")); f.reset(); })
+        .catch(function () { location.href = "mailto:" + EMAIL + "?subject=DownStatusPK&body=" + encodeURIComponent(data.message); });
+    });
+  }
+
+  var q = new URLSearchParams(location.search);
+  var path = LOCAL && q.get("page") ? "/p/" + q.get("page") : location.pathname.toLowerCase();
+  var m = path.match(/\/p\/([a-z0-9]+)-down(?:_\d+)?\.html/);
+  var id = q.get("s") || (m && m[1]);
+  if (id && SVC.hasOwnProperty(id)) service(id);
+  else if (path.indexOf("/p/about") === 0) page("about");
+  else if (path.indexOf("/p/contact") === 0) page("contact");
+  else if (path.indexOf("/p/privacy") === 0) page("privacy");
+  else if (path.indexOf("/p/terms") === 0) page("terms");
+  else if (path.indexOf("/p/how") === 0) page("how");
+  else if (path.indexOf("/p/disclaimer") === 0) page("disclaimer");
+  else home(q.get("c") === "1");
+})();
+  //]]>
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<h1>How DownStatusPK Works</h1>
+<p>DownStatusPK combines real-time visitor feedback with automated website checks to give a quick picture of service disruptions across Pakistan.</p>
+
+<h2>1. User reports (last 24 hours)</h2>
+<p>Visitors can select a specific problem they are facing—for example OTP not arriving, transfer failed, no signal, slow speed, or bill portal down—or vote "Working fine for me". To reduce spam and duplicate votes, each browser can submit one report per service every 15 minutes.</p>
+
+<h2>2. Automatic website check</h2>
+<p>Approximately every 10 minutes, an automated checker sends a request to each listed service's main website and records the result as:</p>
+<ul>
+  <li><strong>Opening:</strong> The website responded normally.</li>
+  <li><strong>Slow:</strong> The website responded, but took more than 5 seconds.</li>
+  <li><strong>Not opening:</strong> The website returned a server error (5xx) or failed to connect after retry.</li>
+  <li><strong>Not checked:</strong> The request was blocked, timed out, or the service is app/game/system-only.</li>
+</ul>
+
+<h2>3. Website vs. mobile app</h2>
+<p>The automated check tests the public website only. A mobile app, ATM network, OTP SMS gateway, or backend payment system can still have issues even when the website opens normally.</p>
+
+<h2>4. Why sharing helps</h2>
+<p>During sudden outages, user reports show the real impact much faster than a website check alone. Sharing a service page with friends or colleagues helps everyone see what is happening sooner.</p>
