@@ -25,6 +25,10 @@ FREEPROXYWORLD_URLS = (
     "https://www.freeproxy.world/?type=http&country=PK",
     "https://www.freeproxy.world/?type=https&country=PK",
 )
+GIMMEPROXY_API = (
+    "https://gimmeproxy.com/api/getProxy"
+    "?country=PK&protocol=http&supportsHttps=true"
+)
 TIMEOUT = 15            # seconds (direct check)
 PROXY_TIMEOUT = 10      # seconds (fallback proxy check)
 PROXY_PROBE_TIMEOUT = 6 # seconds (one-time live proxy filter)
@@ -136,8 +140,22 @@ def fetch_freeproxyworld():
     return out
 
 
+def fetch_gimmeproxy():
+    """GimmeProxy ki official public JSON API se ek fresh PK HTTPS-capable proxy laata hai."""
+    try:
+        req = urllib.request.Request(GIMMEPROXY_API, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=8, context=SSL_CTX) as res:
+            data = json.loads(res.read(16 * 1024).decode("utf-8", errors="ignore"))
+        ip, port = data.get("ip"), data.get("port")
+        if data.get("protocol") in ("http", "https") and ip and port:
+            return [f"http://{ip}:{port}"]
+        return []
+    except Exception:
+        return []
+
+
 def load_proxies():
-    """Local proxies.json + ProxyScrape + GeoNode + freeproxy.world se unique HTTP/HTTPS proxies."""
+    """Local proxies.json + ProxyScrape + GeoNode + freeproxy.world + GimmeProxy se unique proxies."""
     urls = []
     try:
         with open(PROXIES_FILE, encoding="utf-8") as f:
@@ -150,7 +168,7 @@ def load_proxies():
                 urls.append(u)
     except (OSError, ValueError, TypeError, KeyError):
         pass
-    for u in fetch_proxyscrape() + fetch_geonode() + fetch_freeproxyworld():
+    for u in fetch_proxyscrape() + fetch_geonode() + fetch_freeproxyworld() + fetch_gimmeproxy():
         if u not in urls:
             urls.append(u)
     return urls
