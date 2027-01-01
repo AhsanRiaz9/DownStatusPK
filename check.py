@@ -16,6 +16,10 @@ PROXYSCRAPE_API = (
     "https://api.proxyscrape.com/v2/"
     "?request=displayproxies&protocol=http&country=PK&timeout=10000"
 )
+GEONODE_API = (
+    "https://proxylist.geonode.com/api/proxy-list"
+    "?country=PK&limit=30&page=1&sort_by=lastChecked&sort_type=desc"
+)
 TIMEOUT = 15            # seconds (direct check)
 PROXY_TIMEOUT = 10      # seconds (fallback proxy check)
 PROXY_PROBE_TIMEOUT = 6 # seconds (one-time live proxy filter)
@@ -89,8 +93,26 @@ def fetch_proxyscrape():
         return []
 
 
+def fetch_geonode():
+    """GeoNode ki official public JSON API se fresh PK HTTP/HTTPS proxies laata hai."""
+    try:
+        req = urllib.request.Request(GEONODE_API, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=8, context=SSL_CTX) as res:
+            data = json.loads(res.read(128 * 1024).decode("utf-8", errors="ignore"))
+        out = []
+        for row in data.get("data", []):
+            protos = row.get("protocols") or []
+            if any(p in ("http", "https") for p in protos):
+                ip, port = row.get("ip"), row.get("port")
+                if ip and port:
+                    out.append(f"http://{ip}:{port}")
+        return out
+    except Exception:
+        return []
+
+
 def load_proxies():
-    """Local proxies.json + optional ProxyScrape API se unique HTTP/HTTPS proxy URLs."""
+    """Local proxies.json + ProxyScrape + GeoNode public APIs se unique HTTP/HTTPS proxies."""
     urls = []
     try:
         with open(PROXIES_FILE, encoding="utf-8") as f:
@@ -103,7 +125,7 @@ def load_proxies():
                 urls.append(u)
     except (OSError, ValueError, TypeError, KeyError):
         pass
-    for u in fetch_proxyscrape():
+    for u in fetch_proxyscrape() + fetch_geonode():
         if u not in urls:
             urls.append(u)
     return urls
