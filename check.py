@@ -3,6 +3,7 @@
 import json
 import os
 import random
+import re
 import ssl
 import time
 import urllib.error
@@ -20,9 +21,14 @@ GEONODE_API = (
     "https://proxylist.geonode.com/api/proxy-list"
     "?country=PK&limit=30&page=1&sort_by=lastChecked&sort_type=desc"
 )
+FREEPROXYWORLD_URLS = (
+    "https://www.freeproxy.world/?type=http&country=PK",
+    "https://www.freeproxy.world/?type=https&country=PK",
+)
 TIMEOUT = 15            # seconds (direct check)
 PROXY_TIMEOUT = 10      # seconds (fallback proxy check)
 PROXY_PROBE_TIMEOUT = 6 # seconds (one-time live proxy filter)
+PROXY_PROBE_MAX = 40    # max random proxies probed per run (keeps job fast)
 PROXY_POOL_MAX = 10     # max random live proxies kept per run
 PROXY_TRIES_PER_SITE = 3
 SLOW_AFTER = 5          # seconds
@@ -111,8 +117,27 @@ def fetch_geonode():
         return []
 
 
+def fetch_freeproxyworld():
+    """freeproxy.world ki plain public PK HTTP/HTTPS list se proxies laata hai (no bypass)."""
+    out = []
+    for u in FREEPROXYWORLD_URLS:
+        try:
+            req = urllib.request.Request(u, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=10, context=SSL_CTX) as res:
+                html = res.read(300 * 1024).decode("utf-8", errors="ignore")
+            rows = re.findall(
+                r"<tr[^>]*>.*?(\b(?:\d{1,3}\.){3}\d{1,3}\b).*?port=\d+[^>]*>\s*(\d{2,5})\s*<",
+                html, re.S | re.I,
+            )
+            for ip, port in rows:
+                out.append(f"http://{ip}:{port}")
+        except Exception:
+            continue
+    return out
+
+
 def load_proxies():
-    """Local proxies.json + ProxyScrape + GeoNode public APIs se unique HTTP/HTTPS proxies."""
+    """Local proxies.json + ProxyScrape + GeoNode + freeproxy.world se unique HTTP/HTTPS proxies."""
     urls = []
     try:
         with open(PROXIES_FILE, encoding="utf-8") as f:
@@ -125,7 +150,7 @@ def load_proxies():
                 urls.append(u)
     except (OSError, ValueError, TypeError, KeyError):
         pass
-    for u in fetch_proxyscrape() + fetch_geonode():
+    for u in fetch_proxyscrape() + fetch_geonode() + fetch_freeproxyworld():
         if u not in urls:
             urls.append(u)
     return urls
@@ -146,11 +171,12 @@ def probe_proxy(proxy_url):
 
 
 def pick_live_proxies(all_proxies):
-    """Shuffled list probe karke max PROXY_POOL_MAX zinda proxies wapas karta hai."""
+    """Shuffled list (capped at PROXY_PROBE_MAX) probe karke max PROXY_POOL_MAX zinda proxies."""
     if not all_proxies:
         return []
     candidates = list(all_proxies)
     random.shuffle(candidates)
+    candidates = candidates[:PROXY_PROBE_MAX]
     with ThreadPoolExecutor(max_workers=min(16, len(candidates))) as pool:
         flags = list(pool.map(probe_proxy, candidates))
     alive = [p for p, ok in zip(candidates, flags) if ok]
