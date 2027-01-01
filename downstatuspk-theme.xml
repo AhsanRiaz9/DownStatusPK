@@ -54,7 +54,11 @@ h3{margin:0 0 10px;font-size:18px}
 .svc b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .svc small,.mu{color:var(--mu)}
 .ico{width:36px;height:36px;border-radius:9px;background:#fff;border:1px solid var(--ln);display:grid;place-items:center;flex:none;overflow:hidden;color:#065f46;font-weight:800}
-.ico img{width:26px;height:26px}
+.ico img{width:26px;height:26px;object-fit:contain}
+.svch{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.svch>div{min-width:0;flex:1 1 260px}
+.hero .ico{width:68px;height:68px;border-radius:16px;border:0;box-shadow:0 8px 24px rgba(0,0,0,.22);font-size:28px}
+.hero .ico img{width:50px;height:50px}
 .badge{font-size:12px;font-weight:700;border-radius:12px;padding:3px 9px;background:rgba(100,116,139,.15);color:var(--mu);white-space:nowrap}
 .badge.up{background:rgba(16,185,129,.16);color:var(--br)}
 .badge.slow{background:rgba(217,119,6,.16);color:var(--warn)}
@@ -310,7 +314,7 @@ footer a{display:inline-block;margin-inline-end:16px;margin-bottom:6px;text-deco
     var server = s.k !== "game" && s.k !== "system";
     var box = function (title, inner) { return '<div class="card"><h3>' + title + "</h3>" + inner + "</div>"; };
     var faq = [1, 2, 3].map(function (n) { return "<details><summary>" + t("q" + n) + "</summary><p>" + t("a" + n) + "</p></details>"; }).join("");
-    shell('<section class="hero"><div class="wrap"><span class="pill">' + cat(s.c) + "</span><h1>" + t("isdown").replace("{n}", name) + "</h1><p>" + (server ? '<span id="sv">' + badge(id) + "</span> " : "") + '<a href="https://' + s.d + '" target="_blank" rel="noopener nofollow"><u>' + t("open") + "</u></a></p></div></section>" +
+    shell('<section class="hero"><div class="wrap"><div class="svch">' + icon(id, s) + '<div><span class="pill">' + cat(s.c) + "</span><h1>" + t("isdown").replace("{n}", name) + "</h1><p>" + (server ? '<span id="sv">' + badge(id) + "</span> " : "") + '<a href="https://' + s.d + '" target="_blank" rel="noopener nofollow"><u>' + t("open") + "</u></a></p></div></div></div></section>" +
       '<div class="wrap"><div id="warn"></div><div class="cols"><div>' +
       box(t("report"), '<p class="mu">' + t("pick") + '</p><div class="btns" id="btns">' + issues.map(function (x) { return '<button type="button" data-i="' + x[0] + '"' + (x[0] === "working" ? ' class="on"' : "") + (ready ? "" : " disabled") + ">" + labels[x[0]] + "</button>"; }).join("") +
         '</div><form class="other" id="other" hidden="hidden"><input id="note" maxlength="100" placeholder="' + t("ph") + '" aria-label="' + t("ph") + '"/><button type="submit">' + t("send") + '</button></form><p id="msg" role="status">' + (ready ? "" : t("setup")) + "</p>") +
