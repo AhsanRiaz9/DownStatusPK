@@ -39,7 +39,10 @@ a{color:inherit;text-decoration:none}
 
 /* Top Live Bar */
 .top{background:var(--dk);color:#d1fae5;font-size:12.5px;border-bottom:1px solid rgba(52,211,153,.14)}
-.top .wrap{display:flex;align-items:center;gap:14px;padding-top:8px;padding-bottom:8px;overflow-x:auto;white-space:nowrap}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:8px;padding-bottom:8px;min-width:0}
+.tleft{display:flex;align-items:center;gap:12px;overflow-x:auto;white-space:nowrap;min-width:0;scrollbar-width:none}
+.tleft::-webkit-scrollbar{display:none}
+.tclock{flex:none;font-size:12px;font-weight:600;color:#a7f3d0;direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums;padding-inline-start:12px;border-inline-start:1px solid rgba(167,243,208,.22)}
 .top b{color:#fff}
 .top a{color:#a7f3d0;text-decoration:underline;text-underline-offset:2px}
 .top a:hover{color:#fff}
@@ -117,9 +120,15 @@ h3{margin:0 0 12px;font-size:17px;font-weight:700;letter-spacing:-.01em}
 .sech small{color:var(--mu);font-size:13.5px}
 
 /* Chips & Grid */
-.chips{display:flex;gap:8px;flex-wrap:wrap;padding:2px 0 14px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chips button{padding:8px 15px;font-size:13.5px;border-radius:999px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:2px 0 14px}
+.chips button{padding:7px 12px;font-size:13px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chips button em{font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(100,116,139,.14);color:var(--mu)}
+.chips button.on em{background:rgba(255,255,255,.22);color:#ecfdf5}
+.catsel-wrap{display:none;flex:1;min-width:160px}
+.catsel{width:100%;font:inherit;font-size:13.5px;font-weight:600;color:var(--tx);background:var(--card);border:1px solid var(--ln);border-radius:11px;padding:9px 12px;box-shadow:var(--sh)}
+.catsel:focus{outline:0;border-color:var(--ac)}
+.filterbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filterbar .chips{padding:0;flex:1}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .svc{display:flex;align-items:center;gap:12px;padding:14px 16px;min-width:0;transition:transform .14s,border-color .14s,box-shadow .14s}
 .svc:hover{border-color:var(--ac);transform:translateY(-2px);box-shadow:var(--sh2)}
@@ -279,6 +288,11 @@ footer h4{margin:0 0 12px;color:#fff;font-size:13px;text-transform:uppercase;let
   .langbtn{height:35px;padding:0 11px;font-size:12.5px}
   .article{padding:22px 18px}
 }
+@media(max-width:720px){
+  .chips{display:none}
+  .catsel-wrap{display:block}
+  .filterbar{margin-bottom:12px}
+}
 @media(max-width:560px){
   .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:-36px}
   .stat{padding:14px}
@@ -289,6 +303,7 @@ footer h4{margin:0 0 12px;color:#fff;font-size:13px;text-transform:uppercase;let
   .hero p{font-size:14.5px}
   .vswitch button span{display:none}
   .vswitch button{padding:7px 10px}
+  .tclock .cdate{display:none}
   .share{width:46px;height:46px;padding:0;border-radius:50%;justify-content:center;inset-inline-end:14px;bottom:14px}
   .share span{display:none}
   .share svg{width:18px;height:18px}
@@ -430,7 +445,17 @@ footer h4{margin:0 0 12px;color:#fff;font-size:13px;text-transform:uppercase;let
   };
   function t(k) { return T[k] ? T[k][lang === "ur" ? 1 : 0] : k; }
   var CATS = {"Telecom":"ٹیلی کام","Wallets & Fintech":"والٹ اور فن ٹیک","Banking":"بینک","Government & Utilities":"سرکاری اور یوٹیلیٹی","Social & Global Apps":"سوشل ایپس","E-Commerce & Delivery":"شاپنگ اور ڈیلیوری","Education & Jobs":"تعلیم اور نوکریاں","News, Media & Travel":"خبریں اور سفر"};
+  var CATS_SHORT = {"Telecom":["Telecom","ٹیلی کام"],"Wallets & Fintech":["Wallets","والٹس"],"Banking":["Banking","بینک"],"Government & Utilities":["Gov & Utils","سرکاری"],"Social & Global Apps":["Apps","ایپس"],"E-Commerce & Delivery":["Shopping","شاپنگ"],"Education & Jobs":["Education","تعلیم"],"News, Media & Travel":["Media & Travel","میڈیا"]};
   function cat(c) { return lang === "ur" ? (CATS[c] || c) : c; }
+  function catShort(c) { var s = CATS_SHORT[c]; return s ? s[lang === "ur" ? 1 : 0] : c; }
+  function pktClock() {
+    try {
+      var now = new Date();
+      var d = now.toLocaleDateString("en-PK", { timeZone: "Asia/Karachi", weekday: "short", day: "numeric", month: "short", year: "numeric" });
+      var tm = now.toLocaleTimeString("en-PK", { timeZone: "Asia/Karachi", hour: "numeric", minute: "2-digit", hour12: true }).toUpperCase();
+      return '<span class="cdate">' + d + " &middot; </span><span>" + tm + " PKT</span>";
+    } catch (e) { return ""; }
+  }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
   function fill(id, html) { var el = document.getElementById(id); if (el) el.innerHTML = html; }
   function on(id, ev, fn) { var el = document.getElementById(id); if (el) el["on" + ev] = fn; }
@@ -544,12 +569,13 @@ footer h4{margin:0 0 12px;color:#fff;font-size:13px;text-transform:uppercase;let
     ["disclaimer", "disclaimer", "badgeLegal", "pSubDisc"]
   ];
 
+  var clkTimer = null;
   function shell(body, active) {
     var l = function (h, k, cur) { return '<a href="' + h + '"' + (cur ? ' aria-current="page"' : "") + ">" + t(k) + "</a>"; };
     var catLinks = Object.keys(CATS).slice(0, 6).map(function (c) { return '<a href="' + catUrl(c) + '">' + cat(c) + "</a>"; }).join("");
     var infoLinks = INFO_PAGES.map(function (p) { return '<a href="' + url(p[1]) + '">' + t(p[0]) + "</a>"; }).join("");
     fill("dspk-app",
-      '<div class="top"><div class="wrap" id="ticker"><span class="dot" aria-hidden="true"></span><span><b>DownStatusPK</b> &middot; ' + t("liveMon").replace("{n}", Object.keys(SVC).length) + "</span></div></div>" +
+      '<div class="top"><div class="wrap"><div class="tleft" id="ticker"><span class="dot" aria-hidden="true"></span><span><b>DownStatusPK</b> &middot; ' + t("liveMon").replace("{n}", Object.keys(SVC).length) + '</span></div><div class="tclock" id="pkt-clock" aria-label="Pakistan Standard Time">' + pktClock() + "</div></div></div>" +
       '<header id="hdr"><div class="wrap"><a class="logo" href="' + url() + '">' + LOGO_SVG + '<span>DownStatus<b>PK</b></span></a><nav id="mnav" aria-label="Main navigation">' +
       l(url(), "home", active === "home") + l(url() + "?c=1", "services", active === "services") + l(url("how-it-works"), "how", active === "how") + l(url("about-us"), "about", active === "about") + l(url("contact-us"), "contact", active === "contact") +
       '</nav><div class="hdr-act"><button class="ibtn" id="b-theme" type="button" aria-label="Toggle dark mode" title="Toggle theme">' + (theme === "dark" ? ICON_SUN : ICON_MOON) + '</button>' +
@@ -576,6 +602,9 @@ footer h4{margin:0 0 12px;color:#fff;font-size:13px;text-transform:uppercase;let
       if (navigator.share) navigator.share({ title: document.title, url: location.href }).catch(function () {});
       else window.open("https://wa.me/?text=" + encodeURIComponent(document.title + " " + location.href), "_blank", "noopener");
     });
+    if (!clkTimer) {
+      clkTimer = setInterval(function () { fill("pkt-clock", pktClock()); }, 30000);
+    }
   }
 
   function home(scroll, initCat) {
@@ -635,7 +664,17 @@ footer h4{margin:0 0 12px;color:#fff;font-size:13px;text-transform:uppercase;let
         '<div class="toolbar" id="all"><div class="sech"><h2>' + t("explore") + '</h2><small id="cnt"></small></div>' +
           '<div class="vswitch" id="vswitch" role="group" aria-label="View mode">' + vbtn("grid", ICON_GRID, t("vGrid")) + vbtn("cards", ICON_CARDS, t("vCards")) + vbtn("table", ICON_TABLE, t("vTable")) + "</div>" +
         "</div>" +
-        '<div class="chips" id="chips">' + cats.map(function (c) { return '<button type="button" data-c="' + esc(c) + '"' + (c === chosen ? ' class="on"' : "") + ">" + (c === "" ? t("all") : cat(c)) + "</button>"; }).join("") + "</div>" +
+        '<div class="filterbar">' +
+          '<div class="chips" id="chips">' + cats.map(function (c) {
+            var n = c === "" ? ids.length : ids.filter(function (id) { return SVC[id].c === c; }).length;
+            var lb = c === "" ? t("all") : catShort(c);
+            return '<button type="button" data-c="' + esc(c) + '"' + (c === chosen ? ' class="on"' : "") + ">" + lb + "<em>" + n + "</em></button>";
+          }).join("") + "</div>" +
+          '<div class="catsel-wrap"><select class="catsel" id="catsel" aria-label="Filter by category">' + cats.map(function (c) {
+            var n = c === "" ? ids.length : ids.filter(function (id) { return SVC[id].c === c; }).length;
+            return '<option value="' + esc(c) + '"' + (c === chosen ? ' selected="selected"' : "") + ">" + (c === "" ? t("all") : cat(c)) + " (" + n + ")</option>";
+          }).join("") + "</select></div>" +
+        "</div>" +
         '<div id="list"></div>' +
         '<div class="sech"><h2>' + t("hiw") + '</h2><small><a href="' + url("how-it-works") + '" style="text-decoration:underline;color:var(--br);font-weight:600">' + t("how") + " &rarr;</a></small></div>" +
         '<div class="steps">' +
@@ -690,6 +729,13 @@ footer h4{margin:0 0 12px;color:#fff;font-size:13px;text-transform:uppercase;let
       var b = e.target.closest("button"); if (!b) return;
       chosen = b.getAttribute("data-c");
       Array.prototype.forEach.call(this.children, function (x) { x.className = x === b ? "on" : ""; });
+      var sel = document.getElementById("catsel"); if (sel) sel.value = chosen;
+      list();
+    });
+    on("catsel", "change", function () {
+      chosen = this.value;
+      var ch = document.getElementById("chips");
+      if (ch) Array.prototype.forEach.call(ch.children, function (x) { x.className = x.getAttribute("data-c") === chosen ? "on" : ""; });
       list();
     });
     list();
