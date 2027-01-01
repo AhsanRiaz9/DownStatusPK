@@ -2,6 +2,7 @@
 """Pakistan website status checker. websites.json parh kar status.json banata hai."""
 import json
 import os
+import random
 import ssl
 import time
 import urllib.error
@@ -10,10 +11,16 @@ from concurrent.futures import ThreadPoolExecutor
 
 SITES_FILE = os.environ.get("SITES_FILE", "websites.json")
 STATUS_FILE = os.environ.get("STATUS_FILE", "status.json")
-TIMEOUT = 15          # seconds
-SLOW_AFTER = 5        # seconds
-KEEP = 24 * 60 * 60   # 24 ghante ki history
+PROXIES_FILE = os.environ.get("PROXIES_FILE", "proxies.json")
+TIMEOUT = 15            # seconds (direct check)
+PROXY_TIMEOUT = 10      # seconds (fallback proxy check)
+PROXY_PROBE_TIMEOUT = 6 # seconds (one-time live proxy filter)
+PROXY_POOL_MAX = 10     # max random live proxies kept per run
+PROXY_TRIES_PER_SITE = 3
+SLOW_AFTER = 5          # seconds
+KEEP = 24 * 60 * 60     # 24 ghante ki history
 CODES = {"up": "u", "slow": "s", "down": "d", "unknown": "?"}
+SSL_CTX = ssl.create_default_context()
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                   "(KHTML, like Gecko) Chrome/126.0 Safari/537.36",
@@ -22,13 +29,21 @@ HEADERS = {
 }
 
 
-def check_once(url):
-    """(status, http_code, milliseconds) wapas karta hai."""
+def check_once(url, proxy_url=None, timeout=TIMEOUT):
+    """(status, http_code, milliseconds) wapas karta hai. TLS hamesha verify hota hai."""
     start = time.monotonic()
     ms = lambda: int((time.monotonic() - start) * 1000)
     try:
         req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as res:
+        if proxy_url:
+            opener = urllib.request.build_opener(
+                urllib.request.ProxyHandler({"http": proxy_url, "https": proxy_url}),
+                urllib.request.HTTPSHandler(context=SSL_CTX),
+            )
+            cm = opener.open(req, timeout=timeout)
+        else:
+            cm = urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX)
+        with cm as res:
             res.read(1024)
             status = "slow" if time.monotonic() - start > SLOW_AFTER else "up"
             return status, res.status, ms()
@@ -54,6 +69,59 @@ def check(site):
     return site, result
 
 
+def load_proxies():
+    """Local proxies.json se unique proxy URLs load karta hai (no live scraping)."""
+    try:
+        with open(PROXIES_FILE, encoding="utf-8") as f:
+            data = json.load(f)
+        raw = data.get("proxies", data) if isinstance(data, dict) else data
+        urls = []
+        for item in raw:
+            u = item["url"] if isinstance(item, dict) else str(item)
+            u = u.strip()
+            if u.startswith(("http://", "https://")) and u not in urls:
+                urls.append(u)
+        return urls
+    except (OSError, ValueError, TypeError, KeyError):
+        return []
+
+
+def probe_proxy(proxy_url):
+    """Quick strict-TLS health probe taake dead proxies per-site time zaya na karein."""
+    try:
+        opener = urllib.request.build_opener(
+            urllib.request.ProxyHandler({"http": proxy_url, "https": proxy_url}),
+            urllib.request.HTTPSHandler(context=SSL_CTX),
+        )
+        req = urllib.request.Request("https://www.google.com/generate_204", headers=HEADERS)
+        with opener.open(req, timeout=PROXY_PROBE_TIMEOUT) as res:
+            return res.status in (200, 204)
+    except Exception:
+        return False
+
+
+def pick_live_proxies(all_proxies):
+    """Shuffled list probe karke max PROXY_POOL_MAX zinda proxies wapas karta hai."""
+    if not all_proxies:
+        return []
+    candidates = list(all_proxies)
+    random.shuffle(candidates)
+    with ThreadPoolExecutor(max_workers=min(16, len(candidates))) as pool:
+        flags = list(pool.map(probe_proxy, candidates))
+    alive = [p for p, ok in zip(candidates, flags) if ok]
+    return alive[:PROXY_POOL_MAX]
+
+
+def fallback_with_proxies(site, live_proxies):
+    """Randomly up to PROXY_TRIES_PER_SITE zinda proxies try karta hai. Sirf up/slow accept hota hai."""
+    sample = random.sample(live_proxies, min(PROXY_TRIES_PER_SITE, len(live_proxies)))
+    for p in sample:
+        res = check_once(site["url"], proxy_url=p, timeout=PROXY_TIMEOUT)
+        if res[0] in ("up", "slow"):
+            return res
+    return None
+
+
 def load_previous():
     try:
         with open(STATUS_FILE, encoding="utf-8") as f:
@@ -75,6 +143,23 @@ def main():
     with ThreadPoolExecutor(max_workers=20) as pool:
         results = list(pool.map(check, sites))
 
+    # Fallback: sirf failed/blocked sites ke liye local proxies.json se random live proxies
+    failed_idx = [i for i, (_, (st, _, _)) in enumerate(results) if st in ("down", "unknown")]
+    live_proxies = []
+    rescued = 0
+    if failed_idx:
+        all_proxies = load_proxies()
+        live_proxies = pick_live_proxies(all_proxies)
+        if live_proxies:
+            def retry_one(idx):
+                site = results[idx][0]
+                return idx, fallback_with_proxies(site, live_proxies)
+            with ThreadPoolExecutor(max_workers=min(10, len(failed_idx))) as pool:
+                for idx, res in pool.map(retry_one, failed_idx):
+                    if res is not None:
+                        results[idx] = (results[idx][0], res)
+                        rescued += 1
+
     out = []
     for site, (status, code, ms) in results:
         old = old_history.get(site["id"], "").rjust(len(old_times), "-")
@@ -95,7 +180,7 @@ def main():
                   ensure_ascii=False, separators=(",", ":"))
 
     summary = {k: sum(s["status"] == k for s in out) for k in CODES}
-    print(f"Checked {len(out)} sites: {summary}")
+    print(f"Checked {len(out)} sites: {summary} | failed_direct={len(failed_idx)}, proxy_alive={len(live_proxies)}, rescued={rescued}")
 
 
 if __name__ == "__main__":
