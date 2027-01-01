@@ -3266,15 +3266,15 @@
   "ssgc": {
     "id": "ssgc",
     "name": "SSGC",
-    "url": "https://ssgc.com.pk",
-    "domain": "ssgc.com.pk",
+    "url": "https://www.ssgc.com.pk/web/",
+    "domain": "www.ssgc.com.pk/web/",
     "category": "Government & Utilities",
     "categoryUr": "سرکاری اور یوٹیلیٹی",
     "group": "gas",
     "kind": "web",
     "logo": "logos/ssgc.png",
     "logoCdn": "https://cdn.jsdelivr.net/gh/AhsanRiaz9/DownStatusPK@main/logos/ssgc.png",
-    "logoFallback": "https://www.google.com/s2/favicons?sz=128&domain=ssgc.com.pk",
+    "logoFallback": "https://www.google.com/s2/favicons?sz=128&domain=www.ssgc.com.pk/web/",
     "issues": [
       {
         "id": "outage",
