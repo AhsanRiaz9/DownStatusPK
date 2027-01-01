@@ -1,0 +1,46 @@
+name: Check websites
+
+on:
+  schedule:
+    - cron: "3-59/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: check-websites
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Pichli status.json lao
+        run: |
+          code=0
+          git ls-remote --exit-code --heads origin data >/dev/null || code=$?
+          if [ "$code" = "0" ]; then
+            git fetch --depth=1 origin data
+            git show FETCH_HEAD:status.json > status.json
+          elif [ "$code" != "2" ]; then
+            exit "$code"
+          fi
+
+      - name: Websites check karo
+        run: python3 check.py
+
+      - name: data branch par publish karo
+        run: |
+          mkdir out
+          cp status.json out/
+          cd out
+          git init -q -b data
+          git config user.name "status-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status.json
+          git commit -qm "status update"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
