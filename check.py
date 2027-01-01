@@ -34,6 +34,7 @@ PROXY_TIMEOUT = 10      # seconds (fallback proxy check)
 PROXY_PROBE_TIMEOUT = 6 # seconds (one-time live proxy filter)
 PROXY_PROBE_MAX = 40    # max random proxies probed per run (keeps job fast)
 PROXY_POOL_MAX = 10     # max random live proxies kept per run
+PROXY_POOL_MIN = 5      # itne se kam zinda hon to hi remote sources call hon
 PROXY_TRIES_PER_SITE = 3
 SLOW_AFTER = 5          # seconds
 KEEP = 24 * 60 * 60     # 24 ghante ki history
@@ -67,6 +68,10 @@ def check_once(url, proxy_url=None, timeout=TIMEOUT):
             return status, res.status, ms()
     except urllib.error.HTTPError as e:
         # 5xx = server kharab. 403/429 waghera = checker block hua, site down nahi.
+        # Cloudflare ka 503 aksar bot-challenge hota hai (site asal mein chal rahi hoti hai).
+        server = (e.headers.get("Server") or "").lower() if e.headers else ""
+        if e.code == 503 and "cloudflare" in server:
+            return "unknown", e.code, ms()
         return ("down" if e.code >= 500 else "unknown"), e.code, ms()
     except urllib.error.URLError as e:
         # SSL masla ya timeout se yeh sabit nahi hota ke site band hai
@@ -154,8 +159,8 @@ def fetch_gimmeproxy():
         return []
 
 
-def load_proxies():
-    """Local proxies.json + ProxyScrape + GeoNode + freeproxy.world + GimmeProxy se unique proxies."""
+def load_local_proxies():
+    """Local proxies.json se unique HTTP/HTTPS proxy URLs (network call nahi)."""
     urls = []
     try:
         with open(PROXIES_FILE, encoding="utf-8") as f:
@@ -168,7 +173,26 @@ def load_proxies():
                 urls.append(u)
     except (OSError, ValueError, TypeError, KeyError):
         pass
-    for u in fetch_proxyscrape() + fetch_geonode() + fetch_freeproxyworld() + fetch_gimmeproxy():
+    return urls
+
+
+def fetch_remote_proxies():
+    """4 public sources parallel mein (sirf tab jab cache + local kaafi na hon)."""
+    sources = (fetch_proxyscrape, fetch_geonode, fetch_freeproxyworld, fetch_gimmeproxy)
+    with ThreadPoolExecutor(max_workers=len(sources)) as pool:
+        lists = list(pool.map(lambda fn: fn(), sources))
+    urls = []
+    for lst in lists:
+        for u in lst:
+            if u not in urls:
+                urls.append(u)
+    return urls
+
+
+def load_proxies():
+    """Local + saare remote sources (debug/testing ke liye)."""
+    urls = load_local_proxies()
+    for u in fetch_remote_proxies():
         if u not in urls:
             urls.append(u)
     return urls
@@ -188,16 +212,29 @@ def probe_proxy(proxy_url):
         return False
 
 
-def pick_live_proxies(all_proxies):
-    """Shuffled list (capped at PROXY_PROBE_MAX) probe karke max PROXY_POOL_MAX zinda proxies."""
-    if not all_proxies:
+def probe_many(candidates, limit):
+    """Max `limit` candidates parallel probe karke zinda wale wapas karta hai."""
+    candidates = candidates[:limit]
+    if not candidates:
         return []
-    candidates = list(all_proxies)
-    random.shuffle(candidates)
-    candidates = candidates[:PROXY_PROBE_MAX]
     with ThreadPoolExecutor(max_workers=min(16, len(candidates))) as pool:
         flags = list(pool.map(probe_proxy, candidates))
-    alive = [p for p, ok in zip(candidates, flags) if ok]
+    return [p for p, ok in zip(candidates, flags) if ok]
+
+
+def pick_live_proxies(cached):
+    """Tiered pool: (1) pichli run ke zinda proxies + local file, (2) kam hon to hi remote sources."""
+    cached = [p for p in cached if isinstance(p, str) and p.startswith(("http://", "https://"))]
+    local = [p for p in load_local_proxies() if p not in cached]
+    random.shuffle(local)
+    tier1 = cached + local
+    alive = probe_many(tier1, PROXY_PROBE_MAX)
+    if len(alive) < PROXY_POOL_MIN:
+        seen = set(tier1)
+        remote = [p for p in fetch_remote_proxies() if p not in seen]
+        random.shuffle(remote)
+        alive += probe_many(remote, PROXY_PROBE_MAX)
+    random.shuffle(alive)
     return alive[:PROXY_POOL_MAX]
 
 
@@ -215,9 +252,9 @@ def load_previous():
     try:
         with open(STATUS_FILE, encoding="utf-8") as f:
             old = json.load(f)
-        return old["times"], {s["id"]: s["history"] for s in old["sites"]}
+        return old["times"], {s["id"]: s["history"] for s in old["sites"]}, old.get("proxies") or []
     except (OSError, ValueError, KeyError, TypeError):
-        return [], {}
+        return [], {}, []
 
 
 def main():
@@ -225,20 +262,19 @@ def main():
         sites = json.load(f)
 
     now = int(time.time())
-    old_times, old_history = load_previous()
+    old_times, old_history, cached_proxies = load_previous()
     keep = [i for i, t in enumerate(old_times) if now - t < KEEP]
     times = [old_times[i] for i in keep] + [now]
 
     with ThreadPoolExecutor(max_workers=20) as pool:
         results = list(pool.map(check, sites))
 
-    # Fallback: sirf failed/blocked sites ke liye local proxies.json se random live proxies
+    # Fallback: sirf failed/blocked sites ke liye. Pehle cache + local, kam hon to hi remote APIs.
     failed_idx = [i for i, (_, (st, _, _)) in enumerate(results) if st in ("down", "unknown")]
     live_proxies = []
     rescued = 0
     if failed_idx:
-        all_proxies = load_proxies()
-        live_proxies = pick_live_proxies(all_proxies)
+        live_proxies = pick_live_proxies(cached_proxies)
         if live_proxies:
             def retry_one(idx):
                 site = results[idx][0]
@@ -264,8 +300,10 @@ def main():
             "history": history,
         })
 
+    # Zinda proxies agli run ke liye cache (dubara fetch/probe kam karna pare)
+    next_cache = live_proxies if live_proxies else [p for p in cached_proxies if isinstance(p, str)][:PROXY_POOL_MAX]
     with open(STATUS_FILE, "w", encoding="utf-8") as f:
-        json.dump({"updated": now, "times": times, "sites": out}, f,
+        json.dump({"updated": now, "times": times, "sites": out, "proxies": next_cache}, f,
                   ensure_ascii=False, separators=(",", ":"))
 
     summary = {k: sum(s["status"] == k for s in out) for k in CODES}

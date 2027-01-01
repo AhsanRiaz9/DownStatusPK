@@ -15,7 +15,7 @@
   {"id": "sadapay", "name": "SadaPay", "url": "https://sadapay.pk", "category": "Wallets & Fintech"},
   {"id": "zindigi", "name": "Zindigi", "url": "https://zindigi.pk", "category": "Wallets & Fintech"},
   {"id": "upaisa", "name": "UPaisa", "url": "https://upaisa.com", "category": "Wallets & Fintech"},
-  {"id": "raast", "name": "State Bank (Raast)", "url": "https://sbp.org.pk", "category": "Wallets & Fintech"},
+  {"id": "raast", "name": "State Bank (Raast)", "url": "https://www.sbp.org.pk", "category": "Wallets & Fintech"},
   {"id": "payoneer", "name": "Payoneer", "url": "https://payoneer.com", "category": "Wallets & Fintech"},
   {"id": "wise", "name": "Wise", "url": "https://wise.com", "category": "Wallets & Fintech"},
   {"id": "binance", "name": "Binance", "url": "https://binance.com", "category": "Wallets & Fintech"},

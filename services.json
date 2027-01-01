@@ -1087,15 +1087,15 @@
   "raast": {
     "id": "raast",
     "name": "State Bank (Raast)",
-    "url": "https://sbp.org.pk",
-    "domain": "sbp.org.pk",
+    "url": "https://www.sbp.org.pk",
+    "domain": "www.sbp.org.pk",
     "category": "Wallets & Fintech",
     "categoryUr": "والٹ اور فن ٹیک",
     "group": "raast",
     "kind": "system",
     "logo": "logos/raast.png",
     "logoCdn": "https://cdn.jsdelivr.net/gh/AhsanRiaz9/DownStatusPK@main/logos/raast.png",
-    "logoFallback": "https://www.google.com/s2/favicons?sz=128&domain=sbp.org.pk",
+    "logoFallback": "https://www.google.com/s2/favicons?sz=128&domain=www.sbp.org.pk",
     "issues": [
       {
         "id": "send",
